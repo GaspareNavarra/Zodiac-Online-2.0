@@ -843,7 +843,28 @@ requestAnimationFrame(() => document.querySelector(`.chip[data-sign="${current}"
 // ricarica quando l'app torna in primo piano (es. il mattino dopo)
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
 
-// PWA
+// PWA: si aggiorna da sola. Il service worker confronta i file col server all'avvio e quando l'app
+// torna in primo piano; se sono cambiati, la pagina si ricarica (tema, segno e periodo restano).
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  const sw = navigator.serviceWorker;
+  const RELOADED = 'oroscopo.aggiornata';
+  const session = { get: () => { try { return +sessionStorage.getItem(RELOADED) || 0; } catch { return 0; } },
+    set: () => { try { sessionStorage.setItem(RELOADED, Date.now()); } catch {} } };
+  let pending = false;
+  const applyUpdate = () => {
+    // mai mentre si personalizza la grafica, e al massimo una volta al minuto
+    if (!pending || $('#sheet').classList.contains('open') || Date.now() - session.get() < 60_000) return;
+    pending = false;
+    session.set();
+    location.reload();
+  };
+  const check = () => {
+    applyUpdate();
+    sw.getRegistration().then(r => r?.update()).catch(() => {});
+    sw.ready.then(r => r.active?.postMessage('controlla'));
+  };
+  sw.addEventListener('message', e => { if (e.data === 'nuova-versione') { pending = true; applyUpdate(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+  window.addEventListener('load', () => sw.register('/sw.js', { updateViaCache: 'none' }).then(check).catch(() => {}));
+  if (Date.now() - session.get() < 10_000) toast('App aggiornata');
 }

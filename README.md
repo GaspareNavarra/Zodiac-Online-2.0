@@ -32,3 +32,5 @@ Il browser permette di installare una PWA solo su **HTTPS** oppure su `localhost
 2. **Provarla al volo** con un tunnel HTTPS verso il PC, per esempio `npx cloudflared tunnel --url http://localhost:3000`, e aprire sul telefono l'URL che ti dà.
 
 Poi: Android/Chrome → menu → *Installa app*. iPhone/Safari → Condividi → *Aggiungi alla schermata Home*.
+
+L'app installata si aggiorna da sola: a ogni apertura, e quando torna in primo piano, prende l'ultima versione pubblicata. Va reinstallata solo per cambiare l'icona o il nome sulla schermata Home.
