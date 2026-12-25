@@ -502,7 +502,7 @@ const moreLabel = text => `<summary><span class="when-closed">${text}</span><spa
 
 // riquadro a scomparsa
 function fold(key, title, hint, body, i) {
-  return `<details class="tile fold" data-fold="${key}" style="--i:${i}" ${openTiles.has(key) ? 'open' : ''}>
+  return `<details class="tile fold pair" data-fold="${key}" style="--i:${i}" ${openTiles.has(key) ? 'open' : ''}>
     <summary><span><h2>${esc(title)}</h2>${hint ? `<small>${esc(hint)}</small>` : ''}</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="fold-body">${body}</div>
@@ -583,7 +583,7 @@ function renderMain(dir, still = false) {
 
       ${hasWord ? `<div class="tile ${mood ? 'half' : ''} word" style="--i:${i++}">
         <p class="label">${period === 'annuale' ? "Parola dell'anno" : 'Parola del giorno'}</p>
-        <p class="big">${esc(h.word || '…')}</p>
+        <p class="big" style="--n:${Math.max(...(h.word || '').split(' ').map(w => w.length))}">${esc(h.word || '…')}</p>
       </div>` : ''}
 
       <article class="tile reading" style="--i:${i++}">
@@ -592,18 +592,18 @@ function renderMain(dir, still = false) {
         ${sections.map(([l, t]) => `<section><h3>${l}</h3><p class="rest">${esc(t)}</p></section>`).join('')}
       </article>
 
-      ${h.tip ? `<div class="tile tip" style="--i:${i++}"><p class="label">Il consiglio</p><p>${esc(h.tip.charAt(0).toUpperCase() + h.tip.slice(1))}</p></div>` : ''}
+      ${h.tip ? `<div class="tile tip pair" style="--i:${i++}"><p class="label">Il consiglio</p><p>${esc(h.tip.charAt(0).toUpperCase() + h.tip.slice(1))}</p></div>` : ''}
 
-      ${h.year?.phases.length ? `<div class="tile" style="--i:${i++}">
+      ${h.year?.phases.length ? `<div class="tile cols" style="--i:${i++}">
         <div class="aff-head"><h2>L'anno in tre tempi</h2></div>${defs(h.year.phases)}
       </div>` : ''}
-      ${months ? `<div class="tile" style="--i:${i++}">
+      ${months ? `<div class="tile pair" style="--i:${i++}">
         <div class="aff-head"><h2>I mesi da segnare</h2></div>
         <div class="months">${[['Amore', months.amore], ['Lavoro', months.lavoro], ['Fortuna', months.fortuna]].filter(([, m]) => m)
           .map(([l, m]) => `<p><span class="t">${l}</span><b>${esc(m)}</b></p>`).join('')}</div>
       </div>` : ''}
 
-      ${h.affinity ? `<div class="tile" style="--i:${i++}">
+      ${h.affinity ? `<div class="tile pair" style="--i:${i++}">
         <div class="aff-head"><h2>Con chi va meglio</h2></div>
         <div class="aff">
           ${affLabels.map(([k, l]) => {
@@ -615,7 +615,7 @@ function renderMain(dir, still = false) {
 
       ${rankingTile(list, i++)}
 
-      ${h.sky?.length ? `<div class="tile" style="--i:${i++}">
+      ${h.sky?.length ? `<div class="tile cols" style="--i:${i++}">
         <div class="aff-head"><h2>Il cielo per ${esc(s.name)}</h2></div>
         ${today && profile?.sky ? `<p class="sum">${esc(profile.sky.summary)}</p>` : ''}${defs(h.sky)}
         ${today && profile?.sky?.rows.length ? `<details class="more" data-fold="pianeti" ${openTiles.has('pianeti') ? 'open' : ''}>
@@ -634,10 +634,20 @@ function renderMain(dir, still = false) {
       ${news.length ? fold('rubriche', 'Dalle rubriche', 'Articoli su onlyoroscopo.com', news.map(a =>
         `<a class="article" href="${esc(a.link)}" target="_blank" rel="noopener"><b>${esc(a.title)}</b><span>${esc(a.summary)}</span></a>`).join(''), i) : ''}
     </div>`;
+  markPairs(main.firstElementChild);
 
   if (still) return;
   main.classList.remove('enter', 'enter-l');
   if (dir) { void main.offsetWidth; main.classList.add(dir < 0 ? 'enter-l' : 'enter'); }
+}
+
+// su pc i riquadri .pair stanno a due a due: se in una fila ne resta uno solo, prende tutta la larghezza
+function markPairs(grid) {
+  let run = 0;
+  for (const tile of grid.children) {
+    run = tile.classList.contains('pair') ? run + 1 : 0;
+    tile.classList.toggle('solo', run % 2 === 1 && !tile.nextElementSibling?.classList.contains('pair'));
+  }
 }
 
 // apre o chiude una tendina facendone scorrere l'altezza; un tocco a metà riparte da dov'è
