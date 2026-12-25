@@ -14,6 +14,21 @@ const SIGNS = [
   { id: 'pesci', name: 'Pesci', g: '♓', el: 'Acqua', pl: 'Nettuno', range: '20 febbraio – 20 marzo' },
 ];
 const ELEMENT_COLORS = { Fuoco: '#ff8a5c', Terra: '#9fd17f', Aria: '#8fd3ff', Acqua: '#7f9cff' };
+// costellazioni vere, dalle coordinate delle stelle: [stelle [x, y, raggio], tratti che le uniscono]
+const CONSTELLATIONS = {
+  ariete: [[[77,47,1.8],[74,29,2.5],[40,-2,2.8],[-77,-47,1.9]],[[0,1,2,3]]],
+  toro: [[[-13,12,3.4],[-4,15,2],[7,16,1.9],[3,7,1.8],[-4,-2,2],[-74,-51,3],[-88,-12,2.3],[30,33,2],[74,51,1.9]],[[5,4,3,2,7,8],[2,1,0,6]]],
+  gemelli: [[[-58,-69,3],[-78,-38,3.3],[-15,-56,1.5],[36,-15,2.3],[75,7,2.3],[90,7,2.1],[64,25,1.6],[-61,-29,1.6],[-76,-9,1.9],[-31,11,2],[-1,22,1.7],[47,56,2.9],[-27,54,1.9],[33,84,2]],[[0,2,3,4,5],[3,6],[2,7],[1,7,8],[7,9,10,11],[9,12,13]]],
+  cancro: [[[-31,-85,1.7],[-24,-22,1.3],[-27,7,1.8],[-55,61,1.6],[31,85,2]],[[0,1,2,3],[2,4]]],
+  leone: [[[86,-27,2.3],[76,-40,1.8],[43,-25,2],[38,-4,2.7],[56,14,2],[54,42,3.1],[-37,22,2.1],[-86,27,2.7],[-37,-8,2.5]],[[0,1,2,3,4,5,6,7,8,3],[8,6]]],
+  vergine: [[[-9,61,3.3],[6,39,1.5],[34,22,2.4],[20,3,2],[14,-27,2.4],[56,19,1.8],[85,10,1.9],[89,-9,1.7],[-19,19,2],[-45,11,1.5],[-90,9,1.9]],[[0,1,2,5,6,7],[2,3,4],[3,8,9,10],[0,8]]],
+  bilancia: [[[74,-30,2.4],[22,-87,2.5],[-16,-41,1.8],[48,49,2.1],[-19,73,1.9],[-22,87,1.9]],[[3,0,1,2,4,5],[0,2]]],
+  scorpione: [[[58,-69,2.5],[64,-52,2.6],[66,-31,2.3],[38,-34,2.3],[28,-29,3.3],[20,-19,2.4],[2,17,2.6],[-1,39,2.3],[-4,65,1.9],[-26,70,2.1],[-58,69,2.9],[-71,52,2.3],[-65,45,2.6],[-53,34,3]],[[0,1,2],[1,3,4,5,6,7,8,9,10,11,12,13]]],
+  sagittario: [[[54,18,2.3],[19,12,2.4],[11,60,2.9],[2,-36,2.4],[-39,-19,2.1],[-62,-26,2.8],[-89,-12,2.1],[-79,12,2.5],[27,86,2.2],[36,-83,1.8]],[[9,3,4,5,6,7,4,1,3],[7,2,0,1,2,8]]],
+  capricorno: [[[84,-32,1.9],[79,-13,2.2],[29,74,1.6],[18,88,1.6],[-50,51,1.9],[-70,26,1.4],[-90,-2,2.3],[-76,3,1.9],[-41,4,1.5],[-9,8,1.6]],[[0,1,2,3,4,5,6,7,8,9,1]]],
+  acquario: [[[89,-13,1.8],[37,-32,2.3],[-4,-57,2.3],[-22,-52,1.8],[-31,-59,1.9],[-39,-58,1.7],[-27,-66,1.3],[-17,-21,1.6],[-4,8,1.5],[-59,-22,1.9],[-62,17,2.1],[-85,-30,1.6],[-87,-15,1.6],[-79,43,1.9]],[[0,1,2,3,4,5,9,11,12,13],[2,6,4],[2,7,8],[9,10]]],
+  pesci: [[[-32,-84,1.4],[-40,-72,1.3],[-35,-61,1.3],[-53,-21,1.9],[-67,5,1.5],[-84,32,1.8],[-63,21,1.5],[-23,10,1.5],[-9,12,1.5],[42,15,1.7],[61,20,1.6],[74,17,1.5],[85,30,1.9],[75,39,1.3],[59,36,1.4]],[[2,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,10]]],
+};
 const VS = '︎'; // forza i glifi come testo (niente emoji colorate)
 const byId = Object.fromEntries(SIGNS.map(s => [s.id, s]));
 
@@ -387,6 +402,30 @@ function turnWheel(id) {
   wheel.querySelectorAll('.gl').forEach(g => g.classList.toggle('on', g.dataset.sign === id));
 }
 
+// la costellazione del segno si disegna stella dopo stella, poi resta tenue dietro il nome
+let drawnSign = null;
+function drawConstellation(id) {
+  if (id === drawnSign) return;
+  drawnSign = id;
+  const [stars, paths] = CONSTELLATIONS[id];
+  const STEP = 1100 / paths.reduce((n, p) => n + p.length - 1, 0); // stessa durata per tutti i segni
+  const litAt = {}; // ogni stella si accende quando la raggiunge il tratto
+  let t = 250, lines = '';
+  for (const p of paths) {
+    litAt[p[0]] ??= t;
+    for (let i = 1; i < p.length; i++) {
+      const [a, b] = [stars[p[i - 1]], stars[p[i]]];
+      lines += `<line pathLength="1" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="--t:${Math.round(t)}ms;--d:${Math.round(STEP)}ms"/>`;
+      t += STEP;
+      litAt[p[i]] ??= t;
+    }
+  }
+  const svg = $('#constellation');
+  svg.querySelectorAll('g').forEach(g => { g.classList.add('out'); setTimeout(() => g.remove(), 300); });
+  svg.insertAdjacentHTML('beforeend', `<g>${lines}${stars.map(([x, y, r], i) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" style="--t:${Math.round(litAt[i])}ms"/>`).join('')}</g>`);
+}
+
 // ---------- rendering ----------
 function marks(n) {
   if (theme.rating === 'bar') return `<div class="marks bar"><i style="width:${(n / 5) * 100}%"></i></div>`;
@@ -455,7 +494,11 @@ function renderHero(s) {
     <span class="fact"><i class="dot"></i>${s.el}</span>
     <span class="fact"><span class="k">pianeta</span> ${s.pl}</span>`;
   turnWheel(s.id);
+  drawConstellation(s.id);
 }
+
+// riga che apre una tendina: da aperta dice come richiuderla
+const moreLabel = text => `<summary><span class="when-closed">${text}</span><span class="when-open">Tocca per chiudere</span></summary>`;
 
 // riquadro a scomparsa
 function fold(key, title, hint, body, i) {
@@ -490,7 +533,7 @@ function rankingTile(list, i) {
     <div class="aff podium">${order.slice(0, 3).map(x => `<button data-sign="${x.sign}" aria-current="${x.sign === current}">
       ${glyph(byId[x.sign])}<span class="s">${byId[x.sign].name}</span><span class="t">${x.rank}° · voto ${fmtScore(x.score)}</span></button>`).join('')}</div>
     <details class="more" data-fold="classifica" ${openTiles.has('classifica') ? 'open' : ''}>
-      <summary>Tutti gli altri segni</summary><div class="rank">${rest}</div>
+      ${moreLabel('Tutti gli altri segni')}<div class="rank">${rest}</div>
     </details>
   </div>`;
 }
@@ -576,7 +619,7 @@ function renderMain(dir, still = false) {
         <div class="aff-head"><h2>Il cielo per ${esc(s.name)}</h2></div>
         ${today && profile?.sky ? `<p class="sum">${esc(profile.sky.summary)}</p>` : ''}${defs(h.sky)}
         ${today && profile?.sky?.rows.length ? `<details class="more" data-fold="pianeti" ${openTiles.has('pianeti') ? 'open' : ''}>
-          <summary>Pianeta per pianeta</summary>${defs(profile.sky.rows)}</details>` : ''}
+          ${moreLabel('Pianeta per pianeta')}${defs(profile.sky.rows)}</details>` : ''}
       </div>` : ''}
 
       ${profile?.sections.length ? `<h2 class="group">Conosci ${esc(s.name)}</h2>
@@ -608,7 +651,14 @@ function bindMain() {
   });
   main.addEventListener('toggle', e => { // "toggle" non risale: si ascolta in cattura
     const k = e.target.dataset?.fold;
-    if (k) openTiles[e.target.open ? 'add' : 'delete'](k);
+    if (!k) return;
+    // le barre si riempiono solo quando apri tu la classifica, non quando la pagina si ridisegna
+    if (k === 'classifica' && e.target.open && !openTiles.has(k) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      e.target.querySelectorAll('.line i').forEach((bar, n) => bar.animate(
+        [{ transform: 'scaleX(0)' }, { transform: 'none' }],
+        { duration: 700, delay: n * 45, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }));
+    }
+    openTiles[e.target.open ? 'add' : 'delete'](k);
   }, true);
 }
 

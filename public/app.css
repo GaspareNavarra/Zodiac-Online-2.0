@@ -90,6 +90,22 @@ button { font: inherit; color: inherit; }
 .wheel .gl { pointer-events: none; } /* il tocco lo prende il cerchio .hit sotto */
 .wheel .marker { fill: var(--accent); }
 
+/* costellazione del segno: brillante mentre si disegna, poi sfondo del nome */
+.constellation { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.constellation g { opacity: .38; animation: settle 2.6s ease both; }
+.constellation g.out { opacity: 0; animation: none; transition: opacity .3s; }
+.constellation line {
+  stroke: var(--accent); stroke-width: 1; stroke-opacity: .7; stroke-dasharray: 1;
+  animation: trace var(--d) linear var(--t) backwards;
+}
+.constellation circle {
+  fill: var(--accent); transform-box: fill-box; transform-origin: center;
+  animation: ignite .5s var(--ease) var(--t) backwards;
+}
+@keyframes settle { 0%, 60% { opacity: 1; } }
+@keyframes trace { from { stroke-dashoffset: 1; } }
+@keyframes ignite { from { transform: scale(0); } 45% { transform: scale(2.1); } }
+
 .title { position: relative; text-align: center; z-index: 1; padding: 0 30px; pointer-events: none; } /* i nomi lunghi coprono i segni ai lati: i tocchi passano alla ruota */
 .title h1 {
   margin: 0; font-family: var(--font-display); font-weight: 500;
@@ -302,9 +318,19 @@ button { font: inherit; color: inherit; }
 .months .t { display: block; font-size: .78em; color: var(--muted); }
 .months b { font-size: .92em; font-weight: 600; line-height: 1.35; }
 
-/* contenuti a scomparsa */
+/* contenuti a scomparsa: si aprono in altezza dove il browser lo permette, altrimenti di colpo */
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content {
+    height: 0; overflow: clip; opacity: 0;
+    transition: height .42s var(--ease), opacity .3s ease, content-visibility .42s allow-discrete;
+  }
+  details[open]::details-content { height: auto; opacity: 1; }
+}
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
+.when-open, details[open] > summary > .when-closed { display: none; }
+details[open] > summary > .when-open { display: inline; }
 .more { margin-top: 14px; border-top: 1px solid var(--line); }
 .more > summary { padding: 12px 0 0; font-size: .84em; font-weight: 600; color: var(--accent); text-align: center; }
 .more[open] > summary { padding-bottom: 12px; }
@@ -334,7 +360,7 @@ summary::-webkit-details-marker { display: none; }
 .rank .pos { color: var(--muted); }
 .rank .g { color: var(--accent); font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols', serif; }
 .rank .line { height: 4px; border-radius: 4px; background: var(--soft); overflow: hidden; }
-.rank .line i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.rank .line i { display: block; height: 100%; transform-origin: left; border-radius: inherit; background: var(--accent); }
 .rank b { text-align: right; font-weight: 600; }
 
 /* dati arrivati dopo: la pagina si completa senza ripetere le animazioni */
@@ -455,5 +481,5 @@ main { touch-action: pan-y; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after, ::details-content { animation: none !important; transition: none !important; }
 }
