@@ -1,5 +1,5 @@
 // Service worker: app shell in cache, dati "network first" con fallback offline.
-const VERSION = 'oroscopo-v25';
+const VERSION = 'oroscopo-v26';
 const SHELL = ['/', '/index.html', '/theme.css', '/app.css', '/app.js',
   '/icon.svg'];
 
@@ -21,11 +21,12 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
 
   // dati oroscopo: rete prima, poi ultima copia salvata
-  if (url.pathname === '/api/oroscopo') {
+  if (url.pathname === '/api/oroscopo' || url.pathname === '/api/segno') {
     e.respondWith((async () => {
       const cache = await caches.open(VERSION);
-      // una copia per periodo, senza il parametro refresh
-      const key = `/api/oroscopo?period=${url.searchParams.get("period") || "giornaliero"}`;
+      // una copia per ogni indirizzo, senza il parametro refresh
+      url.searchParams.delete('refresh');
+      const key = url.pathname + url.search;
       try {
         const res = await fetch(e.request);
         if (res.ok) cache.put(key, res.clone());

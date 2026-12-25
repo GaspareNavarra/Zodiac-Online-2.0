@@ -1,0 +1,175 @@
+{
+  "period": "annuale",
+  "when": "ora",
+  "day": "2027",
+  "date": "2027-01-01",
+  "signs": {
+    "ariete": {
+      "sign": "ariete",
+      "day": "2027",
+      "text": "Ariete, nel 2027 hai un ospite importante: Saturno passa tutto l'anno nel tuo segno e ti chiede di fare sul serio. Niente paura, non toglie il divertimento: gli dà solo una direzione. A fargli da contrappeso c'è Giove in Leone, che fino a fine luglio porta entusiasmo, complicità e una bella dose di faccia tosta. Il risultato è un anno in cui puoi costruire qualcosa che resta, magari senza partire in quarta ogni volta che si accende una lampadina. Una su tre basta e avanza.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 4,
+        "fortuna": 5
+      },
+      "rank": null,
+      "score": null
+    },
+    "toro": {
+      "sign": "toro",
+      "day": "2027",
+      "text": "Toro, il tuo 2027 ha la forma di una buona ricetta: serve tempo, ma il finale merita il bis. Fino a fine luglio Giove in Leone ti spinge a muoverti un po' più del previsto, soprattutto quando si parla di casa, abitudini e programmi altrui. Poi passa in Vergine, in trigono al tuo segno, e la musica diventa quella che piace a te: concreta, piacevole e senza fretta. Intanto puoi allenare l'arte più difficile per chi ha le idee chiare, cioè cambiarne una.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 4,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "gemelli": {
+      "sign": "gemelli",
+      "day": "2027",
+      "text": "Gemelli, preparati a un 2027 con molte notifiche, quasi tutte interessanti. Urano è nel tuo segno e porta idee fresche, cambi di programma e la tentazione di reinventarti un martedì qualsiasi. La differenza la fa Saturno in Ariete, che ti sostiene e aiuta a trasformare qualche scintilla in qualcosa di solido. E fino a fine luglio Giove in Leone mette le parole giuste sulla punta della lingua. Usale bene: quest'anno qualcuno prende nota.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 5,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "cancro": {
+      "sign": "cancro",
+      "day": "2027",
+      "text": "Cancro, il 2027 ti vuole un po' più in vista del solito, e tu forse avevi altri progetti, tipo il divano. Saturno in Ariete, in quadratura al tuo segno, chiede di prendere sul serio obiettivi e responsabilità: qualche passaggio richiede pazienza, ma ciò che costruisci ha radici robuste. Da fine luglio arriva un bell'aiuto: Giove in Vergine favorisce parole, incontri vicini e piccole svolte. La seconda metà dell'anno ha un sapore decisamente più morbido.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 3,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "leone": {
+      "sign": "leone",
+      "day": "2027",
+      "text": "Leone, mettiti comodo: il 2027 si apre con Giove a casa tua e Saturno che ti guarda con insolita simpatia. Tradotto: hai voglia di fare, e questa volta anche un piano per riuscirci. Fino a fine luglio il riflettore è puntato su di te, e fingere di non averlo notato non sarà credibile. Dopo, il passo cambia: meno fuochi d'artificio e più gusto nel goderti quello che hai costruito. L'unico vero rischio dell'anno? Voler fare tutto insieme, con colonna sonora.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 5,
+        "fortuna": 5
+      },
+      "rank": null,
+      "score": null
+    },
+    "vergine": {
+      "sign": "vergine",
+      "day": "2027",
+      "text": "Vergine, segna sul calendario (lo hai già in ordine, vero?) il 26 luglio: Giove entra nel tuo segno e apre una fase generosa, di quelle che non capitano ogni anno. La prima parte del 2027 serve a preparare il terreno, con Marte che va e viene da casa tua e ti dà energia, a tratti anche troppa. Poi arrivano occasioni, apprezzamenti e una leggerezza nuova. L'unica richiesta delle stelle: quando qualcosa va bene, evita di cercargli subito il difetto.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 5,
+        "fortuna": 5
+      },
+      "rank": null,
+      "score": null
+    },
+    "bilancia": {
+      "sign": "bilancia",
+      "day": "2027",
+      "text": "Bilancia, nel 2027 le decisioni chiedono udienza. Saturno in Ariete, proprio di fronte a te, invita a chiarire rapporti, accordi e confini: dire \"per me è uguale\" funzionerà meno del solito. La buona notizia è che fino a fine luglio hai Giove in Leone dalla tua parte, con amicizie preziose e progetti condivisi che mettono allegria. È un anno in cui scoprire che si può scegliere con chiarezza e restare irresistibili.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 4,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "scorpione": {
+      "sign": "scorpione",
+      "day": "2027",
+      "text": "Scorpione, il 2027 è una salita con un gran bel panorama. Fino a fine luglio Giove in Leone chiede di esporti più di quanto ami fare, e qualcuno potrebbe pretendere risposte proprio quando preferivi studiare la situazione dall'ombra. Poi Giove passa in Vergine, in sestile al tuo segno, e l'aria si fa amica. L'autunno è il tuo regno: sai aspettare, e quest'anno l'attesa ha un ottimo finale.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 4,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "sagittario": {
+      "sign": "sagittario",
+      "day": "2027",
+      "text": "Sagittario, tieni la valigia a portata di mano, almeno quella mentale. La prima parte del 2027 è tra le più vivaci dello zodiaco: Giove, il tuo pianeta, è in Leone e ti sorride fino a fine luglio, mentre Saturno in Ariete aggiunge costanza all'entusiasmo. Sì, hai letto bene: costanza. Idee, viaggi e progetti hanno il vento giusto. Da fine estate conviene scremare, perché non tutte le promesse fatte in un momento di euforia entrano in agenda.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 5,
+        "fortuna": 5
+      },
+      "rank": null,
+      "score": null
+    },
+    "capricorno": {
+      "sign": "capricorno",
+      "day": "2027",
+      "text": "Capricorno, il 2027 è un anno in due tempi: prima si sistema, poi si raccoglie. Saturno in Ariete ti chiede di mettere ordine alle fondamenta, cioè casa, famiglia e quello scatolone che \"un giorno\" aprirai. Nei primi mesi qualche cosa può andare più lenta di come l'avevi programmata. La buona notizia arriva a fine luglio, quando Giove entra in Vergine e comincia a soffiare nella tua direzione. E tu, con il vento a favore, sai fare grandi cose senza nemmeno spettinarti.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 3,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "acquario": {
+      "sign": "acquario",
+      "day": "2027",
+      "text": "Acquario, il 2027 ti mette davanti a uno specchio molto simpatico: gli altri. Fino a fine luglio Giove in Leone, di fronte a te, porta incontri, proposte e persone con opinioni piuttosto decise sui tuoi programmi. Saturno in Ariete ti sostiene e aiuta a dare forma alle intuizioni, mentre Plutone nel tuo segno continua il suo lavoro lento di rinnovamento. L'autunno e l'inverno sono i momenti in cui tutto si incastra meglio.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 4,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "pesci": {
+      "sign": "pesci",
+      "day": "2027",
+      "text": "Pesci, il tuo 2027 non fa fuochi d'artificio ogni sera, e forse è un bene: lascia il tempo di scegliere cosa ti piace davvero. Nei primi mesi puoi muoverti con libertà, un passo alla volta, trasformando qualche sogno in appunti concreti. Da fine luglio Giove passa in Vergine, di fronte al tuo segno, e porta in primo piano gli altri: alleanze, proposte, confronti. La tua fantasia resta la marcia in più, specialmente quando incontra un'agenda.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    }
+  },
+  "articles": [
+    {
+      "title": "Il regalo di Natale perfetto per ogni segno zodiacale",
+      "summary": "Idee regalo originali e personalizzate per sorprendere ogni segno, senza spendere una fortuna. Il Natale si avvicina e, come ogni anno, trovare il…",
+      "link": "https://onlyoroscopo.com/il-regalo-di-natale-per-ogni-segno-zodiacale/"
+    },
+    {
+      "title": "Un dolce autunnale per ogni segno zodiacale",
+      "summary": "Dalla torta di mele al castagnaccio, passando per crumble e cheesecake speziate: lasciati guidare dalle stelle e scopri qual è il dolce autunnale…",
+      "link": "https://onlyoroscopo.com/un-dolce-autunnale-per-ogni-segno-zodiacale/"
+    },
+    {
+      "title": "Come ogni Segno Zodiacale si prepara al Natale",
+      "summary": "Il Natale è un momento magico dell’anno, capace di risvegliare emozioni, tradizioni e spirito di condivisione. Ma non tutti lo vivono allo stesso…",
+      "link": "https://onlyoroscopo.com/come-ogni-segno-zodiacale-vive-il-natale/"
+    },
+    {
+      "title": "Le paure di ogni Segno Zodiacale",
+      "summary": "Ogni segno zodiacale ha delle caratteristiche uniche che influiscono sul modo in cui affronta il mondo e le sue paure. Le fobie, in particolare, sono…",
+      "link": "https://onlyoroscopo.com/le-paure-di-ogni-segno-zodiacale/"
+    }
+  ],
+  "fetchedAt": "2026-12-25T10:41:57.925Z"
+}

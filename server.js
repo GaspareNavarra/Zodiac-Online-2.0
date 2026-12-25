@@ -9,10 +9,18 @@ const path = require('path');
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.join(__dirname, 'data');
 const PUBLIC_DIR = path.join(__dirname, 'public');
-// categorie WordPress del sito per ogni periodo
-const PERIODS = { giornaliero: 44, settimanale: 46, mensile: 45, annuale: 47 };
-const sourceUrl = cat => `https://onlyoroscopo.com/wp-json/wp/v2/posts?categories=${cat}&per_page=20&_fields=slug,modified,link,content`;
+const SITE = 'https://onlyoroscopo.com';
+// pagina del sito con l'elenco dei 12 segni per ogni periodo (il giornaliero ha anche ieri e domani)
+const LIST_PAGES = {
+  giornaliero: { ora: '/giornaliero/', prima: '/ieri/', dopo: '/domani/' },
+  settimanale: { ora: '/settimanale/' },
+  mensile: { ora: '/oroscopo-mensile-del-tuo-segno/' },
+  annuale: { ora: '/oroscopo-annuale/' },
+};
+const PERIODS = Object.keys(LIST_PAGES);
+const WHEN = ['ora', 'prima', 'dopo'];
 const CHECK_EVERY_MS = 60 * 60 * 1000; // ricontrolla ogni ora
+const MIN_REFRESH_MS = 60 * 1000; // "tira per aggiornare" non riscarica dati più freschi di così
 
 const SIGNS = ['ariete', 'toro', 'gemelli', 'cancro', 'leone', 'vergine',
   'bilancia', 'scorpione', 'sagittario', 'capricorno', 'acquario', 'pesci'];
@@ -31,117 +39,182 @@ function saveFile(file, text) {
   }
 }
 
-// ---------- parsing ----------
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
-  rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', hellip: '…', ndash: '–', mdash: '—',
-  egrave: 'è', eacute: 'é', agrave: 'à', igrave: 'ì', ograve: 'ò', ugrave: 'ù', Egrave: 'È' };
+// ---------- lettura delle pagine ----------
+// Ogni pagina del sito contiene i propri dati come valore letterale JavaScript ($R[1]={titolo:"…",…}).
+// Lo leggiamo carattere per carattere, senza mai eseguirlo.
+const ESCAPES = { n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', v: '\v', 0: '\0' };
 
-function decode(s) {
-  return s
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
-    .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n] ?? m);
-}
-
-function toLines(html) {
-  const text = html
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<i class="elementor-star[^"]*"[^>]*>[\s\S]*?<\/i>/gi, '') // icone stelle
-    .replace(/<[^>]+>/g, '\n');
-  return decode(text).split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
-}
-
-const after = (lines, label) => {
-  const i = lines.findIndex(l => l.toLowerCase() === label.toLowerCase());
-  return i >= 0 ? lines[i + 1] : null;
-};
-
-const TABS = ['GIORNALIERO', 'SETTIMANALE', 'MENSILE', 'ANNUALE'];
-
-function parsePost(post, period) {
-  const lines = toLines(post.content.rendered);
-  const sign = post.slug.replace(`oroscopo-${period}-`, '');
-
-  const rating = name => {
-    const i = lines.findIndex(l => l === name);
-    if (i < 0) return null;
-    const m = lines.slice(i, i + 4).join(' ').match(/Valutazione (\d) su 5/);
-    return m ? +m[1] : null;
+function parseLiteral(src, start) {
+  const refs = new Map(); // $R[n] già incontrati: possono essere richiamati più avanti
+  let i = start;
+  const fail = () => { throw new Error('la pagina di onlyoroscopo ha un formato nuovo'); };
+  const take = re => { re.lastIndex = i; const m = re.exec(src); if (m) i = re.lastIndex; return m; };
+  const string = () => {
+    const m = take(/"((?:[^"\\]|\\[\s\S])*)"/y) || fail();
+    return m[1].replace(/\\(?:x([0-9a-f]{2})|u([0-9a-f]{4})|([\s\S]))/gi, (_, x, u, c) =>
+      x || u ? String.fromCharCode(parseInt(x || u, 16)) : ESCAPES[c] ?? c);
   };
+  const separator = end => { if (src[i] === ',') i++; else if (src[i] !== end) fail(); };
 
-  // il periodo ("9-15 novembre", "Novembre", "Come sarà il 2026…") segue le linguette di navigazione
-  const lastTab = lines.slice(0, 12).reduce((acc, l, i) => (TABS.includes(l) ? i : acc), -1);
-  let label = lastTab >= 0 ? lines[lastTab + 1] : null;
-  if (period === 'annuale') label = (label || '').match(/\b20\d\d\b/)?.[0] || label;
+  function value(depth) {
+    if (depth > 60) fail();
+    const ref = take(/\$R\[(\d+)\](=?)/y);
+    if (ref && !ref[2]) return refs.get(ref[1]);
+    let m;
+    if (src[i] === '{') {
+      const obj = {};
+      if (ref) refs.set(ref[1], obj);
+      i++;
+      while (src[i] !== '}') {
+        const key = src[i] === '"' ? string() : (take(/[\w$]+/y) || fail())[0];
+        if (src[i++] !== ':') fail();
+        const v = value(depth + 1);
+        if (key !== '__proto__') obj[key] = v;
+        separator('}');
+      }
+      i++;
+      return obj;
+    }
+    if (src[i] === '[') {
+      const arr = [];
+      if (ref) refs.set(ref[1], arr);
+      i++;
+      while (src[i] !== ']') { arr.push(value(depth + 1)); separator(']'); }
+      i++;
+      return arr;
+    }
+    if (src[i] === '"') return string();
+    if ((m = take(/!([01])/y))) return m[1] === '0';
+    if (take(/null\b/y)) return null;
+    if (take(/void 0\b/y)) return undefined;
+    if ((m = take(/-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?/iy))) return +m[0];
+    if (take(/new Date\(/y)) { const d = string(); if (src[i++] !== ')') fail(); return d; }
+    return fail();
+  }
+  return value(0);
+}
 
-  // il testo sta dopo l'ultima "Valutazione" (o dopo il periodo) e finisce a "Parola del giorno" / "Cambia Segno"
-  const lastVal = lines.reduce((acc, l, i) => (/^Valutazione \d su 5$/.test(l) ? i : acc), -1);
-  const start = lastVal >= 0 ? lastVal + 1 : lastTab + 2;
-  const endIdx = lines.findIndex((l, i) => i >= start && (l.startsWith('Parola del giorno') || l === 'Cambia Segno'));
-  const wordIdx = lines.findIndex(l => l.startsWith('Parola del giorno'));
-  const body = lines.slice(start, endIdx > 0 ? endIdx : undefined)
-    .filter(l => l.length > 40).join('\n\n');
+async function fetchPage(pathname) {
+  const res = await fetch(SITE + pathname, {
+    headers: { 'User-Agent': 'OroscopoApp/1.0 (uso personale)' },
+    signal: AbortSignal.timeout(12_000),
+  });
+  if (!res.ok) throw new Error(`onlyoroscopo ha risposto ${res.status}`);
+  const html = await res.text();
+  const at = html.indexOf('matches:$R[');
+  if (at < 0) throw new Error('la pagina di onlyoroscopo ha un formato nuovo');
+  const page = parseLiteral(html, at + 'matches:'.length).at(-1)?.l;
+  if (!page) throw new Error('la pagina di onlyoroscopo è vuota');
+  return page;
+}
 
-  if (period === 'giornaliero') label =lines.find(l => /^(Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica)\s+\d{1,2}\s+\w+/i.test(l));
-  const titleIdx = lines.findIndex(l => l.toLowerCase().startsWith(`oroscopo ${period}`));
+// ---------- dai dati del sito a quelli dell'app ----------
+const rows = list => (list || []).map(r => ({ title: r.titolo, text: r.testo }));
+const ratingsOf = get => ({ amore: get('amore') ?? null, lavoro: get('lavoro') ?? null, fortuna: get('fortuna') ?? null });
+const articles = list => (list || []).filter(a => /^[a-z0-9-]+$/.test(a.slug))
+  .map(a => ({ title: a.titolo, summary: a.sommario, link: `${SITE}/${a.slug}/` }));
 
+// elenco: testo principale e valutazioni dei 12 segni con una sola richiesta
+async function fetchList(period, when) {
+  const { elenco, rubriche } = await fetchPage(LIST_PAGES[period][when]);
+  const signs = {};
+  for (const r of elenco?.righe || []) {
+    if (!SIGNS.includes(r.slug)) continue;
+    signs[r.slug] = { sign: r.slug, day: elenco.titolo, text: r.testo,
+      ratings: ratingsOf(k => r.stelle?.[k]), rank: r.posizione ?? null, score: r.voto ?? null };
+  }
+  if (Object.keys(signs).length === 0) throw new Error('nessun oroscopo trovato nella risposta');
+  return { period, when, day: elenco.titolo, date: elenco.data, signs, articles: articles(rubriche) };
+}
+
+// dettaglio: tutto quello che il sito dice di un segno in un periodo
+async function fetchDetail(period, when, sign) {
+  const link = `/oroscopo-${period}-${sign}/`;
+  const { oroscopo: o } = await fetchPage(link + (when === 'ora' ? '' : `?quando=${when}`));
+  if (!o?.paragrafi?.length) throw new Error('questo oroscopo non è ancora uscito');
+  const sec = o.dettagli?.sezioni || {};
   return {
-    sign,
-    range: titleIdx >= 0 ? lines[titleIdx + 1] : null,
-    day: label || null,
-    ratings: { fortuna: rating('Fortuna'), amore: rating('Amore'), soldi: rating('Soldi') },
-    text: body,
-    word: wordIdx >= 0 ? lines[wordIdx + 1] : null,
-    affinity: period !== 'giornaliero' ? null : {
-      amore: (after(lines, 'In amore') || '').toLowerCase() || null,
-      amicizia: (after(lines, 'In amicizia') || '').toLowerCase() || null,
-      lavoro: (after(lines, 'A lavoro') || '').toLowerCase() || null,
-    },
-    link: post.link,
-    updated: post.modified,
+    period, when, sign, day: o.titolo, text: o.paragrafi.join('\n\n'),
+    ratings: ratingsOf(k => sec[k]?.stelle),
+    sections: { amore: sec.amore?.testo, lavoro: sec.lavoro?.testo, fortuna: sec.fortuna?.testo },
+    tip: o.dettagli?.consiglio || null, word: o.parola || null,
+    rank: o.classifica?.posizione ?? null, score: o.classifica?.voto ?? null,
+    affinity: o.affinita || null, sky: rows(o.cielo),
+    year: o.anno ? { phases: rows(o.anno.tempi), months: o.anno.mesi || null } : null,
+    link: SITE + link,
   };
 }
 
-// ---------- fetch + cache ----------
+const profileSection = s => ({
+  title: s.titolo, paragraphs: s.paragrafi || [],
+  items: (s.elenco || []).map(x => ({ title: x.nome, text: x.testo })), // ascendenti, decadi
+  parts: (s.sotto || []).map(profileSection), // compatibilità
+});
+
+// scheda: carattere del segno e cielo di oggi spiegato pianeta per pianeta
+async function fetchProfile(sign) {
+  const { testi, cielo } = await fetchPage(`/${sign}/`);
+  return {
+    sign, intro: testi?.introduzione || null,
+    sections: (testi?.sezioni || []).map(profileSection),
+    sky: cielo ? { day: cielo.giorno, summary: cielo.riassunto, rows: rows(cielo.righe) } : null,
+    link: `${SITE}/${sign}/`,
+  };
+}
+
+// ---------- cache ----------
+const readJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 // il giornaliero resta in latest.json (compatibile con la versione precedente)
 const latestFile = p => path.join(DATA_DIR, p === 'giornaliero' ? 'latest.json' : `${p}-latest.json`);
-const readJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
-const cache = Object.fromEntries(Object.keys(PERIODS).map(p => [p, readJson(latestFile(p))]));
-const inflight = {};
+const cache = new Map();
+const inflight = new Map();
+for (const p of PERIODS) { const saved = readJson(latestFile(p)); if (saved) cache.set(`elenco/${p}/ora`, saved); }
 
-function refresh(period) {
-  if (inflight[period]) return inflight[period];
-  inflight[period] = (async () => {
-    const res = await fetch(sourceUrl(PERIODS[period]), { headers: { 'User-Agent': 'OroscopoApp/1.0 (uso personale)' } });
-    if (!res.ok) throw new Error(`onlyoroscopo ha risposto ${res.status}`);
-    const posts = await res.json();
-    const signs = {};
-    for (const p of posts) {
-      if (!p.slug.startsWith(`oroscopo-${period}-`)) continue;
-      const s = parsePost(p, period);
-      if (SIGNS.includes(s.sign)) signs[s.sign] = s;
-    }
-    if (Object.keys(signs).length === 0) throw new Error('nessun oroscopo trovato nella risposta');
-    const latestModified = Object.values(signs).map(s => s.updated).sort().pop();
-    // etichetta più frequente tra i segni (un segno può essere rimasto al periodo prima)
-    const counts = {};
-    for (const s of Object.values(signs)) if (s.day) counts[s.day] = (counts[s.day] || 0) + 1;
-    const day = Object.entries(counts).sort((x, y) => y[1] - x[1])[0]?.[0] || null;
-    const data = { period, day, fetchedAt: new Date().toISOString(), sourceUpdated: latestModified, signs };
-    saveFile(latestFile(period), JSON.stringify(data, null, 2));
-    // archivio: un file per giorno di pubblicazione
-    const prefix = period === 'giornaliero' ? '' : `${period}-`;
-    saveFile(path.join(DATA_DIR, `${prefix}${latestModified.slice(0, 10)}.json`), JSON.stringify(data, null, 2));
-    cache[period] = data;
-    console.log(`[${new Date().toLocaleString('it-IT')}] aggiornato ${period}: ${data.day} (${Object.keys(signs).length} segni)`);
-    return data;
-  })().finally(() => { inflight[period] = null; });
-  return inflight[period];
+const romeDay = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+// vecchio dopo un'ora, oppure appena passa la mezzanotte: "oggi" non è più lo stesso giorno
+const isStale = c => Date.now() - new Date(c.fetchedAt) > CHECK_EVERY_MS || romeDay(c.fetchedAt) !== romeDay(Date.now());
+
+function refresh(key, job) {
+  if (!inflight.has(key)) {
+    inflight.set(key, job().then(data => {
+      const fresh = { ...data, fetchedAt: new Date().toISOString() };
+      cache.set(key, fresh);
+      return fresh;
+    }).finally(() => inflight.delete(key)));
+  }
+  return inflight.get(key);
 }
 
+// dato fresco se si può; se il sito non risponde, l'ultimo salvato con un avviso
+async function cached(key, job, force) {
+  const c = cache.get(key);
+  if (c && !isStale(c) && !(force && Date.now() - new Date(c.fetchedAt) > MIN_REFRESH_MS)) return c;
+  try { return await refresh(key, job); }
+  catch (err) {
+    console.error(`[${new Date().toLocaleString('it-IT')}] errore aggiornamento ${key}:`, err.message);
+    if (c) return { ...c, warning: `Dati non aggiornati: ${err.message}` };
+    throw err;
+  }
+}
+
+const listJob = (period, when) => async () => {
+  const data = await fetchList(period, when);
+  if (when === 'ora') {
+    const text = JSON.stringify({ ...data, fetchedAt: new Date().toISOString() }, null, 2);
+    saveFile(latestFile(period), text);
+    // archivio: un file per ogni giorno, settimana, mese o anno
+    if (/^\d{4}-\d\d-\d\d$/.test(data.date)) {
+      saveFile(path.join(DATA_DIR, `${period === 'giornaliero' ? '' : `${period}-`}${data.date}.json`), text);
+    }
+  }
+  console.log(`[${new Date().toLocaleString('it-IT')}] aggiornato ${period} (${when}): ${data.day}, ${Object.keys(data.signs).length} segni`);
+  return data;
+};
+
 function safeRefreshAll() {
-  for (const p of Object.keys(PERIODS)) {
-    refresh(p).catch(err => console.error(`[${new Date().toLocaleString('it-IT')}] errore aggiornamento ${p}:`, err.message));
+  for (const p of PERIODS) {
+    refresh(`elenco/${p}/ora`, listJob(p, 'ora'))
+      .catch(err => console.error(`[${new Date().toLocaleString('it-IT')}] errore aggiornamento ${p}:`, err.message));
   }
 }
 
@@ -236,17 +309,29 @@ http.createServer(async (req, res) => {
     return res.end(JSON.stringify(manifest));
   }
 
-  if (url.pathname === '/api/oroscopo') {
-    const period = url.searchParams.get('period') || 'giornaliero';
-    if (!PERIODS[period]) return sendJson(res, 400, { error: `periodo sconosciuto: ${period}` });
+  // /api/oroscopo?period=…&when=…            elenco dei 12 segni
+  // /api/oroscopo?period=…&when=…&sign=…     dettaglio di un segno
+  // /api/segno?sign=…                        scheda del segno e cielo di oggi
+  if (url.pathname === '/api/oroscopo' || url.pathname === '/api/segno') {
+    const q = url.searchParams;
+    const period = q.get('period') || 'giornaliero', when = q.get('when') || 'ora', sign = q.get('sign');
+    const force = q.has('refresh');
+    if (sign !== null && !SIGNS.includes(sign)) return sendJson(res, 400, { error: 'segno sconosciuto' });
     try {
-      const force = url.searchParams.has('refresh');
-      const c = cache[period];
-      const stale = !c || Date.now() - new Date(c.fetchedAt) > CHECK_EVERY_MS;
-      if (force || stale) await refresh(period);
-      return sendJson(res, 200, { ...cache[period], period });
+      if (url.pathname === '/api/segno') {
+        if (!sign) return sendJson(res, 400, { error: 'manca il segno' });
+        return sendJson(res, 200, await cached(`scheda/${sign}`, () => fetchProfile(sign), force));
+      }
+      if (!PERIODS.includes(period)) return sendJson(res, 400, { error: 'periodo sconosciuto' });
+      if (!WHEN.includes(when) || (period === 'annuale' && when !== 'ora')) return sendJson(res, 400, { error: 'momento sconosciuto' });
+      if (sign) return sendJson(res, 200, await cached(`segno/${period}/${when}/${sign}`, () => fetchDetail(period, when, sign), force));
+      if (!LIST_PAGES[period][when]) return sendJson(res, 400, { error: 'elenco non disponibile per questo momento' });
+      const [list, annual] = await Promise.all([
+        cached(`elenco/${period}/${when}`, listJob(period, when), force),
+        cached('elenco/annuale/ora', listJob('annuale', 'ora')).catch(() => null), // per l'anno in evidenza
+      ]);
+      return sendJson(res, 200, { ...list, period, year: annual?.day || null });
     } catch (err) {
-      if (cache[period]) return sendJson(res, 200, { ...cache[period], period, warning: err.message });
       return sendJson(res, 502, { error: err.message });
     }
   }

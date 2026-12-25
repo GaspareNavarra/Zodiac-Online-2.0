@@ -1,0 +1,236 @@
+{
+  "period": "giornaliero",
+  "day": "Sabato 28 novembre",
+  "fetchedAt": "2026-11-27T23:21:23.856Z",
+  "sourceUpdated": "2026-11-27T19:44:18",
+  "signs": {
+    "pesci": {
+      "sign": "pesci",
+      "range": "20 febbraio - 20 marzo",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 3,
+        "amore": 4,
+        "soldi": 5
+      },
+      "text": "Sabato centrato sul valore del vostro tempo, sulla gestione concreta delle risorse e sulla scelta di ciò che merita attenzione. Uscita la Luna dal vostro segno, la sensibilità lascia spazio a un’esigenza più pratica: fare il punto su spese, compensi o impegni per non disperdere energie. Sul piano economico è bene valutare i numeri con calma. In amore la certezza dei fatti rassicura più delle promesse vaghe.",
+      "word": "Certezza",
+      "affinity": {
+        "amore": "scorpione",
+        "amicizia": "vergine",
+        "lavoro": "leone"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-pesci/",
+      "updated": "2026-11-27T19:44:18"
+    },
+    "acquario": {
+      "sign": "acquario",
+      "range": "21 gennaio - 19 febbraio",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 4,
+        "amore": 5,
+        "soldi": 3
+      },
+      "text": "Sabato reattivo e scorrevole per chiacchiere utili, messaggi, brevi spostamenti e programmi costruiti in movimento. Il sestile della Luna dall’Ariete stimola la prontezza, rende più facili gli scambi con persone vicine e aiuta a sbrigare commissioni senza perdere tempo. Sul fronte economico conviene fare attenzione ai piccoli extra. In amore il dialogo è vivace, chiaro e facile da seguire.",
+      "word": "Guizzo",
+      "affinity": {
+        "amore": "sagittario",
+        "amicizia": "cancro",
+        "lavoro": "capricorno"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-acquario/",
+      "updated": "2026-11-27T19:43:13"
+    },
+    "capricorno": {
+      "sign": "capricorno",
+      "range": "22 dicembre - 20 gennaio",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 3,
+        "amore": 3,
+        "soldi": 4
+      },
+      "text": "Sabato che invita a concentrarsi sulla casa, sulle radici e sulla gestione calma di un impegno familiare o abitativo. La quadratura della Luna dall’Ariete può far emergere un piccolo imprevisto domestico o la necessità di mettere un punto fermo in famiglia: affrontatelo con sangue freddo senza irrigidirvi. Sui soldi meglio non esporsi con acquisti affrettati. In amore cercate un clima rassicurante e sincero.",
+      "word": "Radice",
+      "affinity": {
+        "amore": "scorpione",
+        "amicizia": "ariete",
+        "lavoro": "scorpione"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-capricorno/",
+      "updated": "2026-11-27T19:42:48"
+    },
+    "sagittario": {
+      "sign": "sagittario",
+      "range": "23 novembre - 21 dicembre",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 5,
+        "amore": 5,
+        "soldi": 4
+      },
+      "text": "Sabato brillante, allegro e ricco di spunti per coltivare creatività, svago, passioni e momenti di condivisione autentica. Il trigono di Fuoco della Luna dall’Ariete si sposa benissimo con il vostro clima attuale, portando brio, iniziative spontanee e voglia di godervi il tempo libero. Sul denaro basta tenere un occhio sulle spese impulsive. In amore siete coinvolgenti, diretti e pieni di vitalità.",
+      "word": "Scintilla",
+      "affinity": {
+        "amore": "capricorno",
+        "amicizia": "cancro",
+        "lavoro": "vergine"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-sagittario/",
+      "updated": "2026-11-27T19:42:27"
+    },
+    "scorpione": {
+      "sign": "scorpione",
+      "range": "22 Ottobre - 23 Novembre",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 4,
+        "amore": 3,
+        "soldi": 4
+      },
+      "text": "Sabato pratico e ordinato per rimettere in riga routine, cura del corpo, piccoli compiti domestici e scadenze vicine. Dopo giorni molto ispirati, la Luna nell’Ariete vi invita a sbrigare con efficienza ciò che serve per sentirvi più leggeri durante il weekend. Sul fronte economico è un buon momento per controllare le uscite quotidiane. In amore contano i gesti concreti più delle parole altisonanti.",
+      "word": "Pratico",
+      "affinity": {
+        "amore": "bilancia",
+        "amicizia": "acquario",
+        "lavoro": "gemelli"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-scorpione/",
+      "updated": "2026-11-27T19:41:48"
+    },
+    "bilancia": {
+      "sign": "bilancia",
+      "range": "23 settembre - 22 ottobre",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 3,
+        "amore": 4,
+        "soldi": 3
+      },
+      "text": "Sabato in cui i rapporti a due diventano il fulcro della giornata, richiedendo ascolto franco e disponibilità a confrontarsi. Con la Luna che entra in opposizione dall’Ariete, il partner, un familiare o un amico può chiedervi una risposta chiara o un impegno preciso: parlarne apertamente evita equivoci. Sul portafoglio conviene restare misurati. In amore vince il dialogo leale e senza sottintesi.",
+      "word": "Specchio",
+      "affinity": {
+        "amore": "sagittario",
+        "amicizia": "vergine",
+        "lavoro": "toro"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-bilancia/",
+      "updated": "2026-11-27T19:41:26"
+    },
+    "vergine": {
+      "sign": "vergine",
+      "range": "24 AGOSTO - 22 SETTEMBRE",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 3,
+        "amore": 3,
+        "soldi": 5
+      },
+      "text": "Sabato orientato a sistemare una questione pratica condivisa, un dettaglio economico o un impegno che richiede concretezza. Salutata l’opposizione lunare, la giornata diventa più gestibile sul piano emotivo, ma resta importante chiarire con precisione tempi, spese e accordi comuni. Sul denaro meglio non lasciare margini vaghi. In amore la sincerità senza pignoleria aiuta a sciogliere le piccole distanze.",
+      "word": "Chiarimento",
+      "affinity": {
+        "amore": "bilancia",
+        "amicizia": "ariete",
+        "lavoro": "sagittario"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-vergine/",
+      "updated": "2026-11-27T19:41:00"
+    },
+    "cancro": {
+      "sign": "cancro",
+      "range": "22 GIUGNO - 22 LUGLIO",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 5,
+        "amore": 5,
+        "soldi": 4
+      },
+      "text": "Sabato luminoso e vitale, con la Luna nell’Ariete che apre orizzonti ampi, voglia di movimento e slanci creativi. È la giornata adatta per pianificare una gita, approfondire un interesse culturale, fare un incontro stimolante o dare respiro a un progetto personale. Buone indicazioni per valutare una spesa legata a svago o formazione. In amore il calore e la spontaneità accendono l’intesa.",
+      "word": "Orbite",
+      "affinity": {
+        "amore": "sagittario",
+        "amicizia": "leone",
+        "lavoro": "acquario"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-cancro/",
+      "updated": "2026-11-27T19:40:35"
+    },
+    "leone": {
+      "sign": "leone",
+      "range": "23 LUGLIO - 23 AGOSTO",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 2,
+        "amore": 3,
+        "soldi": 4
+      },
+      "text": "Sabato che chiede di fare attenzione alle richieste pratiche, ai ruoli e agli impegni che vi espongono di più. Con la Luna che entra in quadratura dall’Ariete, un compito domestico o un’aspettativa altrui può sembrare più pressante del previsto: procedete un passo alla volta senza farvi travolgere. Sul denaro è bene fare i conti prima di muoversi. In amore evitate reazioni troppo suscettibili.",
+      "word": "Presenza",
+      "affinity": {
+        "amore": "cancro",
+        "amicizia": "sagittario",
+        "lavoro": "acquario"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-leone/",
+      "updated": "2026-11-27T19:38:16"
+    },
+    "gemelli": {
+      "sign": "gemelli",
+      "range": "21 Maggio - 21 GIUGNO",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 5,
+        "amore": 4,
+        "soldi": 3
+      },
+      "text": "Sabato vivace e stimolante per uscire dalla routine, incontrare amici, scambiarsi idee e organizzare qualcosa di dinamico. Il passaggio della Luna nell’Ariete favorisce i contatti rapidi, i programmi improvvisati e il confronto con gruppi o persone che condividono la vostra curiosità. Sul fronte economico conviene tenere d’occhio i piccoli extra del fine settimana. In amore la sintonia cresce attraverso il gioco e la novità.",
+      "word": "Scambio",
+      "affinity": {
+        "amore": "bilancia",
+        "amicizia": "leone",
+        "lavoro": "pesci"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-gemelli/",
+      "updated": "2026-11-27T19:37:47"
+    },
+    "toro": {
+      "sign": "toro",
+      "range": "21 aprile - 20 maggio",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 3,
+        "amore": 4,
+        "soldi": 3
+      },
+      "text": "Sabato di ritmo più raccolto, utile per staccare dal rumore esterno, recuperare energie e riordinare i pensieri con calma. Con la Luna che lascia i Pesci per la vostra zona più riservata, non serve spingere su programmi faticosi: meglio privilegiare il riposo, una lettura o una scelta silenziosa. Sul portafoglio prevale la prudenza. In amore cercate un clima protetto, senza fretta né pressioni.",
+      "word": "Protezione",
+      "affinity": {
+        "amore": "scorpione",
+        "amicizia": "ariete",
+        "lavoro": "leone"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-toro/",
+      "updated": "2026-11-27T19:37:23"
+    },
+    "ariete": {
+      "sign": "ariete",
+      "range": "21 MARZO - 19 APRILE",
+      "day": "Sabato 28 novembre",
+      "ratings": {
+        "fortuna": 5,
+        "amore": 5,
+        "soldi": 4
+      },
+      "text": "Siete i protagonisti energici e decisi della giornata, con l’ingresso della Luna nel vostro segno che riaccende spinta e immediatezza! Dopo una mattinata più tranquilla, torna la voglia di muoversi, avviare un programma del weekend e prendere in mano una situazione senza attendere il via libera altrui. Sul denaro basta non farsi trascinare da acquisti fulminei. In amore siete schietti, passionali e facili da seguire.",
+      "word": "Avvio",
+      "affinity": {
+        "amore": "toro",
+        "amicizia": "leone",
+        "lavoro": "pesci"
+      },
+      "link": "https://onlyoroscopo.com/oroscopo-giornaliero-ariete/",
+      "updated": "2026-11-27T19:36:42"
+    }
+  }
+}

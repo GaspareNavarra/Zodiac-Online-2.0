@@ -1,17 +1,17 @@
 // ---------- dati statici ----------
 const SIGNS = [
-  { id: 'ariete', name: 'Ariete', g: '♈', el: 'Fuoco', pl: 'Marte' },
-  { id: 'toro', name: 'Toro', g: '♉', el: 'Terra', pl: 'Venere' },
-  { id: 'gemelli', name: 'Gemelli', g: '♊', el: 'Aria', pl: 'Mercurio' },
-  { id: 'cancro', name: 'Cancro', g: '♋', el: 'Acqua', pl: 'Luna' },
-  { id: 'leone', name: 'Leone', g: '♌', el: 'Fuoco', pl: 'Sole' },
-  { id: 'vergine', name: 'Vergine', g: '♍', el: 'Terra', pl: 'Mercurio' },
-  { id: 'bilancia', name: 'Bilancia', g: '♎', el: 'Aria', pl: 'Venere' },
-  { id: 'scorpione', name: 'Scorpione', g: '♏', el: 'Acqua', pl: 'Plutone' },
-  { id: 'sagittario', name: 'Sagittario', g: '♐', el: 'Fuoco', pl: 'Giove' },
-  { id: 'capricorno', name: 'Capricorno', g: '♑', el: 'Terra', pl: 'Saturno' },
-  { id: 'acquario', name: 'Acquario', g: '♒', el: 'Aria', pl: 'Urano' },
-  { id: 'pesci', name: 'Pesci', g: '♓', el: 'Acqua', pl: 'Nettuno' },
+  { id: 'ariete', name: 'Ariete', g: '♈', el: 'Fuoco', pl: 'Marte', range: '21 marzo – 20 aprile' },
+  { id: 'toro', name: 'Toro', g: '♉', el: 'Terra', pl: 'Venere', range: '21 aprile – 20 maggio' },
+  { id: 'gemelli', name: 'Gemelli', g: '♊', el: 'Aria', pl: 'Mercurio', range: '21 maggio – 21 giugno' },
+  { id: 'cancro', name: 'Cancro', g: '♋', el: 'Acqua', pl: 'Luna', range: '22 giugno – 22 luglio' },
+  { id: 'leone', name: 'Leone', g: '♌', el: 'Fuoco', pl: 'Sole', range: '23 luglio – 23 agosto' },
+  { id: 'vergine', name: 'Vergine', g: '♍', el: 'Terra', pl: 'Mercurio', range: '24 agosto – 22 settembre' },
+  { id: 'bilancia', name: 'Bilancia', g: '♎', el: 'Aria', pl: 'Venere', range: '23 settembre – 22 ottobre' },
+  { id: 'scorpione', name: 'Scorpione', g: '♏', el: 'Acqua', pl: 'Plutone', range: '23 ottobre – 22 novembre' },
+  { id: 'sagittario', name: 'Sagittario', g: '♐', el: 'Fuoco', pl: 'Giove', range: '23 novembre – 21 dicembre' },
+  { id: 'capricorno', name: 'Capricorno', g: '♑', el: 'Terra', pl: 'Saturno', range: '22 dicembre – 20 gennaio' },
+  { id: 'acquario', name: 'Acquario', g: '♒', el: 'Aria', pl: 'Urano', range: '21 gennaio – 19 febbraio' },
+  { id: 'pesci', name: 'Pesci', g: '♓', el: 'Acqua', pl: 'Nettuno', range: '20 febbraio – 20 marzo' },
 ];
 const ELEMENT_COLORS = { Fuoco: '#ff8a5c', Terra: '#9fd17f', Aria: '#8fd3ff', Acqua: '#7f9cff' };
 const VS = '︎'; // forza i glifi come testo (niente emoji colorate)
@@ -37,12 +37,28 @@ const FONTS = {
 const COLOR_FIELDS = [['bg', 'Sfondo'], ['surface', 'Blocchi'], ['text', 'Testo'], ['muted', 'Secondario'], ['accent', 'Accento']];
 const RATING_STYLES = [['ring', 'Anelli'], ['stars', 'Stelle'], ['dots', 'Pallini'], ['bar', 'Barra']];
 const MOODS = ['', 'Difficile', 'Impegnativa', 'Discreta', 'Buona', 'Ottima'];
+const MOODS_M = ['', 'Difficile', 'Impegnativo', 'Discreto', 'Buono', 'Ottimo']; // il mese, l'anno
 
+// when: le etichette per il periodo prima, quello in corso e quello dopo
 const PERIODS = [
-  { id: 'giornaliero', tab: 'Oggi', mood: 'La giornata', missing: 'oggi' },
-  { id: 'settimanale', tab: 'Settimana', mood: 'La settimana', missing: 'di questa settimana' },
-  { id: 'mensile', tab: 'Mese', mood: 'Il mese', missing: 'di questo mese' },
-  { id: 'annuale', tab: 'Anno', mood: "L'anno", missing: "di quest'anno" },
+  { id: 'giornaliero', tab: 'Giorno', mood: 'La giornata', now: 'Oggi', when: ['Ieri', 'Oggi', 'Domani'] },
+  { id: 'settimanale', tab: 'Settimana', mood: 'La settimana', now: 'Questa settimana', when: ['Scorsa', 'Questa', 'Prossima'] },
+  { id: 'mensile', tab: 'Mese', mood: 'Il mese', now: 'Questo mese', when: ['Scorso', 'Questo', 'Prossimo'] },
+  { id: 'annuale', tab: 'Anno', mood: "L'anno", now: "Quest'anno", when: null },
+];
+const WHEN = ['prima', 'ora', 'dopo'];
+
+// spiegazioni dei termini usati nei testi
+const GLOSSARY = [
+  ['Congiunzione', 'Un pianeta si trova nel tuo segno: i suoi temi sono in primo piano.'],
+  ['Trigono', 'Un angolo di 120°, tra segni dello stesso elemento: le cose scorrono con facilità.'],
+  ['Sestile', 'Un angolo di 60°: un aiuto più leggero, un’occasione da cogliere.'],
+  ['Quadratura', 'Un angolo di 90°: un po’ di attrito, che chiede pazienza ma spinge a muoversi.'],
+  ['Opposizione', 'Il pianeta è nel segno di fronte al tuo: c’è da cercare un equilibrio, spesso con gli altri.'],
+  ['Retrogrado', 'Visto dalla Terra il pianeta sembra tornare indietro: è un periodo adatto a rivedere e sistemare.'],
+  ['Luna crescente e calante', 'Quando cresce si dice favorisca gli inizi, quando cala le conclusioni e il riposo.'],
+  ['Ascendente', 'Il segno che sorgeva all’orizzonte quando sei nato: descrive come ti presenti agli altri.'],
+  ['Decade', 'Ogni segno è diviso in tre parti di circa dieci giorni, ognuna con le sue sfumature.'],
 ];
 const periodById = Object.fromEntries(PERIODS.map(p => [p.id, p]));
 
@@ -87,8 +103,10 @@ const themeFromUrl = (() => {
 let theme = { ...DEFAULTS, ...(store.get('oroscopo.theme', null) ? cleanTheme(store.get('oroscopo.theme', {})) : themeFromUrl || {}) };
 let current = store.get('oroscopo.sign', 'ariete');
 let period = periodById[store.get('oroscopo.period', '')] ? store.get('oroscopo.period', '') : 'giornaliero';
-const dataBy = {}; // un set di dati per periodo
-let data = null;
+let when = 'ora'; // 'prima' | 'ora' | 'dopo': ieri, oggi, domani (o settimana e mese)
+let year = null;  // anno dell'oroscopo annuale, per l'invito in evidenza
+const cache = {}; // risposte del server per indirizzo
+const openTiles = new Set(); // riquadri a scomparsa aperti: restano aperti quando la pagina si ridisegna
 let wheelAngle = null;
 
 const $ = s => document.querySelector(s);
@@ -394,11 +412,6 @@ function rateTile(label, v, i) {
   </div>`;
 }
 
-function prettyRange(r) {
-  if (!r) return '';
-  return r.toLowerCase().replace(/\s*-\s*/, ' – ');
-}
-
 // prima frase in evidenza; il resto mantiene i paragrafi (l'annuale ne ha diversi)
 function splitLead(text) {
   const paras = String(text || '').split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
@@ -408,19 +421,35 @@ function splitLead(text) {
   return [m ? m[1] : first, paras];
 }
 
-function periodLabel(d) {
-  const day = d?.day;
-  if (!day) return { giornaliero: 'Oggi', settimanale: 'Questa settimana', mensile: 'Questo mese', annuale: "Quest'anno" }[period];
-  if (period === 'settimanale') return `Settimana ${day.replace(/\s*-\s*/, '–')}`;
-  if (period === 'annuale') return `Anno ${day}`;
+// indirizzi dei dati per la scelta attuale: elenco dei 12 segni, dettaglio e scheda del segno.
+// L'elenco arriva subito per tutti i segni; settimana e mese lo hanno solo per il periodo in corso.
+const urls = () => ({
+  list: when === 'ora' || period === 'giornaliero' ? `/api/oroscopo?period=${period}&when=${when}` : null,
+  detail: `/api/oroscopo?period=${period}&when=${when}&sign=${current}`,
+  profile: `/api/segno?sign=${current}`,
+});
+function view() {
+  const u = urls();
+  const list = cache[u.list] || null, detail = cache[u.detail] || null;
+  return { list, detail, profile: cache[u.profile] || null, h: detail || list?.signs[current] || null };
+}
+
+function periodLabel(day) {
+  if (!day) return when === 'ora' ? periodById[period].now : '…';
+  if (period === 'settimanale') return `Settimana ${day.replace(/\s*-\s*/, ' – ')}`;
+  if (period === 'annuale') return `Anno ${day.match(/\b20\d\d\b/)?.[0] || day}`;
   return day;
 }
 
-function renderHero(s, h) {
+// i mezzi voti si scrivono come sul sito: 9½
+const fmtScore = v => (v % 1 ? `${Math.floor(v) || ''}½` : String(v));
+const glyph = s => `<span class="g">${s.g}${VS}</span>`;
+
+function renderHero(s) {
   document.documentElement.style.setProperty('--el', ELEMENT_COLORS[s.el]);
   const title = $('.title');
   $('#signName').textContent = s.name;
-  $('#signRange').textContent = prettyRange(h?.range);
+  $('#signRange').textContent = s.range;
   title.classList.remove('swap'); void title.offsetWidth; title.classList.add('swap');
   $('#facts').innerHTML = `
     <span class="fact"><i class="dot"></i>${s.el}</span>
@@ -428,62 +457,159 @@ function renderHero(s, h) {
   turnWheel(s.id);
 }
 
-function renderMain(dir) {
+// riquadro a scomparsa
+function fold(key, title, hint, body, i) {
+  return `<details class="tile fold" data-fold="${key}" style="--i:${i}" ${openTiles.has(key) ? 'open' : ''}>
+    <summary><span><h2>${esc(title)}</h2>${hint ? `<small>${esc(hint)}</small>` : ''}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="fold-body">${body}</div>
+  </details>`;
+}
+const defs = rows => `<dl class="defs">${rows.map(r => `<div><dt>${esc(r.title)}</dt><dd>${esc(r.text)}</dd></div>`).join('')}</dl>`;
+const paras = list => (list || []).map(p => `<p>${esc(p)}</p>`).join('');
+
+// le parti di ogni pagina, dall'alto in basso
+function yearTile(s, i) {
+  if (!year || period === 'annuale') return '';
+  return `<button class="tile year" data-go="annuale" style="--i:${i}">
+    <b>${esc(year)}</b>
+    <span><strong>${esc(s.name)}, che anno sarà per te?</strong><small>Amore, lavoro, fortuna e i mesi da segnare</small></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </button>`;
+}
+
+function rankingTile(list, i) {
+  const order = Object.values(list?.signs || {}).filter(x => x.rank && byId[x.sign]).sort((a, b) => a.rank - b.rank);
+  if (order.length < 4) return '';
+  const day = periodById[period].when[WHEN.indexOf(when)].toLowerCase();
+  const rest = order.slice(3).map(x => `<button data-sign="${x.sign}" aria-current="${x.sign === current}">
+      <span class="pos">${x.rank}°</span>${glyph(byId[x.sign])}<span class="s">${byId[x.sign].name}</span>
+      <i class="line"><i style="width:${Math.min(x.score * 10, 100)}%"></i></i><b>${fmtScore(x.score)}</b></button>`).join('');
+  return `<div class="tile" style="--i:${i}">
+    <div class="aff-head"><h2>La classifica di ${day}</h2></div>
+    <div class="aff podium">${order.slice(0, 3).map(x => `<button data-sign="${x.sign}" aria-current="${x.sign === current}">
+      ${glyph(byId[x.sign])}<span class="s">${byId[x.sign].name}</span><span class="t">${x.rank}° · voto ${fmtScore(x.score)}</span></button>`).join('')}</div>
+    <details class="more" data-fold="classifica" ${openTiles.has('classifica') ? 'open' : ''}>
+      <summary>Tutti gli altri segni</summary><div class="rank">${rest}</div>
+    </details>
+  </div>`;
+}
+
+function profileSection(x) {
+  return paras(x.paragraphs) + (x.items.length ? defs(x.items) : '')
+    + x.parts.map(p => `<h4>${esc(p.title)}</h4>${profileSection(p)}`).join('');
+}
+
+// dir: verso in cui scivola la pagina; still: ridisegna senza animazioni (sono arrivati altri dati)
+function renderMain(dir, still = false) {
   const main = $('#main');
   const s = byId[current];
-  if (!data) { renderHero(s, null); return; }
-  const h = data.signs[current];
-  renderHero(s, h);
   const P = periodById[period];
-  if (!h) { main.innerHTML = `<div class="state">L'oroscopo di ${esc(s.name)} ${P.missing} non è ancora uscito. Riprova più tardi.</div>`; return; }
+  const { list, detail, profile, h } = view();
+  if (!still) renderHero(s);
+  $('#day').textContent = periodLabel(h?.day);
+  if (!h) { main.innerHTML = '<div class="state">Sto leggendo le stelle…</div>'; return; }
 
   const r = h.ratings || {};
-  const rows = [['Fortuna', r.fortuna], ['Amore', r.amore], ['Soldi', r.soldi]].filter(([, v]) => v != null);
-  const avg = rows.length ? rows.reduce((a, [, v]) => a + v, 0) / rows.length : null;
+  const rates = [['Amore', r.amore], ['Lavoro', r.lavoro], ['Soldi', r.soldi], ['Fortuna', r.fortuna]].filter(([, v]) => v != null);
+  const avg = rates.length ? rates.reduce((a, [, v]) => a + v, 0) / rates.length : null;
   const mood = avg ? Math.round(avg) : null;
   const [lead, rest] = splitLead(h.text);
+  const sections = [['Amore', h.sections?.amore], ['Lavoro', h.sections?.lavoro], ['Fortuna', h.sections?.fortuna]].filter(([, t]) => t);
   const affLabels = [['amore', 'in amore'], ['amicizia', 'in amicizia'], ['lavoro', 'al lavoro']];
+  // la parola arriva col dettaglio: intanto il riquadro tiene il posto, così sotto non salta niente
+  const hasWord = h.word || (!detail && (period === 'giornaliero' || period === 'annuale'));
+  const months = h.year?.months;
+  const today = period === 'giornaliero' && when === 'ora';
+  const news = list?.articles || [];
   let i = 0;
 
   main.innerHTML = `
-    <div class="grid in">
-      ${rows.map(([l, v]) => rateTile(l, v, i++)).join('')}
+    <div class="grid ${still ? 'still' : 'in'}">
+      ${yearTile(s, i++)}
+      ${rates.map(([l, v]) => rateTile(l, v, i++)).join('')}
 
-      ${mood ? `<div class="tile ${h.word ? 'half' : ''} mood" style="--i:${i++}">
+      ${mood ? `<div class="tile ${hasWord ? 'half' : ''} mood" style="--i:${i++}">
         <p class="label">${P.mood}</p>
         <div>
-          <p class="big">${MOODS[mood]}</p>
-          <p class="sub">media ${avg.toFixed(1).replace('.', ',')} su 5</p>
+          <p class="big">${(period === 'mensile' || period === 'annuale' ? MOODS_M : MOODS)[mood]}</p>
+          <p class="sub">${h.score != null ? `voto ${fmtScore(h.score)}, ${h.rank}° su 12` : `media ${avg.toFixed(1).replace('.', ',')} su 5`}</p>
           <div class="meter">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= mood ? 'on' : ''}"></i>`).join('')}</div>
         </div>
       </div>` : ''}
 
-      ${h.word ? `<div class="tile ${mood ? 'half' : ''} word" style="--i:${i++}">
-        <p class="label">Parola del giorno</p>
-        <p class="big">${esc(h.word)}</p>
+      ${hasWord ? `<div class="tile ${mood ? 'half' : ''} word" style="--i:${i++}">
+        <p class="label">${period === 'annuale' ? "Parola dell'anno" : 'Parola del giorno'}</p>
+        <p class="big">${esc(h.word || '…')}</p>
       </div>` : ''}
 
       <article class="tile reading" style="--i:${i++}">
         <p class="lead">${esc(lead)}</p>
         ${rest.map(p => `<p class="rest">${esc(p)}</p>`).join('')}
+        ${sections.map(([l, t]) => `<section><h3>${l}</h3><p class="rest">${esc(t)}</p></section>`).join('')}
       </article>
 
+      ${h.tip ? `<div class="tile tip" style="--i:${i++}"><p class="label">Il consiglio</p><p>${esc(h.tip.charAt(0).toUpperCase() + h.tip.slice(1))}</p></div>` : ''}
+
+      ${h.year?.phases.length ? `<div class="tile" style="--i:${i++}">
+        <div class="aff-head"><h2>L'anno in tre tempi</h2></div>${defs(h.year.phases)}
+      </div>` : ''}
+      ${months ? `<div class="tile" style="--i:${i++}">
+        <div class="aff-head"><h2>I mesi da segnare</h2></div>
+        <div class="months">${[['Amore', months.amore], ['Lavoro', months.lavoro], ['Fortuna', months.fortuna]].filter(([, m]) => m)
+          .map(([l, m]) => `<p><span class="t">${l}</span><b>${esc(m)}</b></p>`).join('')}</div>
+      </div>` : ''}
+
       ${h.affinity ? `<div class="tile" style="--i:${i++}">
-        <div class="aff-head"><h2>Con chi va meglio oggi</h2></div>
+        <div class="aff-head"><h2>Con chi va meglio</h2></div>
         <div class="aff">
           ${affLabels.map(([k, l]) => {
             const a = byId[h.affinity?.[k]];
-            return a ? `<button data-sign="${a.id}"><span class="g">${a.g}${VS}</span><span class="s">${a.name}</span><span class="t">${l}</span></button>` : '';
+            return a ? `<button data-sign="${a.id}">${glyph(a)}<span class="s">${a.name}</span><span class="t">${l}</span></button>` : '';
           }).join('')}
         </div>
       </div>` : ''}
+
+      ${rankingTile(list, i++)}
+
+      ${h.sky?.length ? `<div class="tile" style="--i:${i++}">
+        <div class="aff-head"><h2>Il cielo per ${esc(s.name)}</h2></div>
+        ${today && profile?.sky ? `<p class="sum">${esc(profile.sky.summary)}</p>` : ''}${defs(h.sky)}
+        ${today && profile?.sky?.rows.length ? `<details class="more" data-fold="pianeti" ${openTiles.has('pianeti') ? 'open' : ''}>
+          <summary>Pianeta per pianeta</summary>${defs(profile.sky.rows)}</details>` : ''}
+      </div>` : ''}
+
+      ${profile?.sections.length ? `<h2 class="group">Conosci ${esc(s.name)}</h2>
+        ${profile.intro ? `<div class="tile intro"><p>${esc(profile.intro)}</p></div>` : ''}
+        ${profile.sections.map((x, n) => fold(`scheda-${n}`, x.title, '', profileSection(x), i)).join('')}` : ''}
+
+      <h2 class="group">Per saperne di più</h2>
+      ${fold('glossario', 'Le parole del cielo', 'Trigono, quadratura, retrogrado…', defs(GLOSSARY.map(([title, text]) => ({ title, text }))), i)}
+      ${fold('come', 'Come nascono voti e classifica', '', paras([
+        'Le stelle, il voto e la classifica sono di onlyoroscopo.com. Ogni giorno il sito guarda dove si trovano i pianeti e che angoli formano con ogni segno.',
+        'Il giudizio del riquadro “' + P.mood + '” è invece la media delle stelle di amore, lavoro e fortuna, calcolata da questa app.']), i)}
+      ${news.length ? fold('rubriche', 'Dalle rubriche', 'Articoli su onlyoroscopo.com', news.map(a =>
+        `<a class="article" href="${esc(a.link)}" target="_blank" rel="noopener"><b>${esc(a.title)}</b><span>${esc(a.summary)}</span></a>`).join(''), i) : ''}
     </div>`;
 
-  const aff = main.querySelector('.aff');
-  if (aff) aff.onclick = e => { const b = e.target.closest('[data-sign]'); if (b) select(b.dataset.sign); };
-
+  if (still) return;
   main.classList.remove('enter', 'enter-l');
   if (dir) { void main.offsetWidth; main.classList.add(dir < 0 ? 'enter-l' : 'enter'); }
+}
+
+function bindMain() {
+  const main = $('#main');
+  main.addEventListener('click', e => {
+    const b = e.target.closest('[data-sign], [data-go]');
+    if (!b) return;
+    if (b.dataset.sign) return select(b.dataset.sign);
+    setPeriod(b.dataset.go);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  main.addEventListener('toggle', e => { // "toggle" non risale: si ascolta in cattura
+    const k = e.target.dataset?.fold;
+    if (k) openTiles[e.target.open ? 'add' : 'delete'](k);
+  }, true);
 }
 
 function renderSigns() {
@@ -520,23 +646,34 @@ function markPeriod() {
     b.setAttribute('aria-selected', on);
     b.tabIndex = on ? 0 : -1;
   });
+  const labels = periodById[period].when;
+  $('#when').hidden = !labels;
+  if (labels) $('#when').innerHTML = labels.map((l, n) => `<button data-when="${WHEN[n]}" aria-pressed="${WHEN[n] === when}">${l}</button>`).join('');
+}
+
+function setWhen(w) {
+  if (!WHEN.includes(w) || w === when) return;
+  const dir = WHEN.indexOf(w) - WHEN.indexOf(when);
+  when = w;
+  markPeriod();
+  renderMain(dir);
+  load();
 }
 
 function setPeriod(id) {
   if (!periodById[id] || id === period) return;
   period = id;
+  when = 'ora';
   store.set('oroscopo.period', id);
   markPeriod();
-  data = dataBy[id] || null;
-  $('#day').textContent = periodLabel(data);
-  if (data) renderMain(); else $('#main').innerHTML = '<div class="state">Sto leggendo le stelle…</div>';
+  renderMain();
   load();
 }
 
 function renderFoot(warning) {
   $('#foot').innerHTML = `
     ${warning ? `<p>⚠︎ ${esc(warning)}</p>` : ''}
-    <p>Testi di <a href="https://onlyoroscopo.com/" target="_blank" rel="noopener">onlyoroscopo.com</a></p>`;
+    <p>Testi di <a href="${esc(view().detail?.link || 'https://onlyoroscopo.com/')}" target="_blank" rel="noopener">onlyoroscopo.com</a></p>`;
 }
 
 // ---------- tira giù per aggiornare ----------
@@ -592,7 +729,7 @@ function bindPullToRefresh() {
     $('#wheel').style.setProperty('--a', `${wheelAngle}deg`);
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const t0 = Date.now();
-    const ok = await load(true, true);
+    const ok = await load(true);
     await wait(Math.max(0, 700 - (Date.now() - t0))); // lascia finire il giro
     ptr.classList.remove('busy');
     if (ok) {
@@ -623,6 +760,7 @@ function select(id, dir) {
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', c.dataset.sign === id));
   document.querySelector(`.chip[data-sign="${id}"]`)?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   renderMain(dir);
+  load();
   if (window.scrollY > 200) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -642,30 +780,40 @@ function bindSwipe(el) {
 }
 
 // ---------- dati ----------
-async function load(force = false, quiet = false) {
-  const p = period;
-  if (force && !quiet) toast('Aggiorno…');
-  try {
-    const res = await fetch(`/api/oroscopo?period=${p}` + (force ? '&refresh' : ''), { cache: 'no-store' });
-    const json = await res.json();
-    if (!res.ok) throw new Error(json.error || `il server ha risposto ${res.status}`);
-    const prev = dataBy[p];
-    dataBy[p] = json;
-    if (p !== period) return; // nel frattempo è stato scelto un altro periodo
-    const changed = !prev || prev.fetchedAt !== json.fetchedAt || data !== prev;
-    data = json;
-    $('#day').textContent = periodLabel(data);
-    if (changed) renderMain();
-    renderFoot(json.warning || (json.offline ? 'Sei offline: stai vedendo l’ultimo oroscopo scaricato' : null));
-    if (force && !quiet) toast('Aggiornato');
-    return true;
-  } catch (err) {
-    if (p !== period) return;
-    if (!data) $('#main').innerHTML = `<div class="state">Non riesco a scaricare l'oroscopo: ${esc(err.message)}.<br>Controlla che il server sia acceso, poi tira giù la pagina per riprovare.</div>`;
-    renderFoot(err.message);
-    if (force) toast('Aggiornamento non riuscito');
-    return false;
-  }
+const FRESH_MS = 10 * 60 * 1000; // passando da un segno all'altro non si richiede ciò che è appena arrivato
+const loadedAt = {};
+
+async function getJson(url, force) {
+  if (!force && cache[url] && !cache[url].warning && !cache[url].offline && Date.now() - loadedAt[url] < FRESH_MS) return false;
+  const res = await fetch(url + (force ? '&refresh' : ''), { cache: 'no-store' });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error || `il server ha risposto ${res.status}`);
+  const changed = cache[url]?.fetchedAt !== json.fetchedAt;
+  cache[url] = json;
+  loadedAt[url] = Date.now();
+  if (typeof json.year === 'string') year = json.year.match(/\b20\d\d\b/)?.[0] || null; // solo dagli elenchi
+  return changed;
+}
+
+async function load(force = false) {
+  const u = urls();
+  const isCurrent = () => urls().detail === u.detail; // nel frattempo può essere cambiata la scelta
+  const errors = [];
+  await Promise.all([u.list, u.detail, u.profile].filter(Boolean).map(async url => {
+    const before = !!view().h;
+    try {
+      const changed = await getJson(url, force);
+      if (changed && isCurrent()) renderMain(0, before); // la prima volta con l'animazione d'entrata
+    } catch (err) { errors.push(err); }
+  }));
+  if (!isCurrent()) return;
+  const got = [u.list, u.detail, u.profile].map(x => cache[x]).filter(Boolean);
+  if (!view().h) $('#main').innerHTML = `<div class="state">Non riesco a scaricare l'oroscopo: ${esc(errors[0]?.message)}.<br>Tira giù la pagina per riprovare.</div>`;
+  renderFoot(got.some(x => x.offline) ? 'Sei offline: stai vedendo l’ultimo oroscopo scaricato'
+    : got.find(x => x.warning)?.warning || errors[0]?.message);
+  const ok = !errors.length && !got.some(x => x.warning || x.offline);
+  if (force && !ok) toast('Aggiornamento non riuscito');
+  return ok;
 }
 
 let toastTimer;
@@ -683,6 +831,8 @@ buildWheel();
 renderSigns();
 renderPeriods();
 renderMain();
+bindMain();
+$('#when').onclick = e => { const b = e.target.closest('[data-when]'); if (b) setWhen(b.dataset.when); };
 bindSwipe($('#main'));
 bindSwipe($('.wheel-wrap'));
 bindPullToRefresh();

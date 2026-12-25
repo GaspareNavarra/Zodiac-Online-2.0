@@ -1,0 +1,175 @@
+{
+  "period": "giornaliero",
+  "when": "ora",
+  "day": "Venerdì 25 dicembre",
+  "date": "2026-12-25",
+  "signs": {
+    "pesci": {
+      "sign": "pesci",
+      "day": "Venerdì 25 dicembre",
+      "text": "Prima o poi tutti incrociamo il vicino sul pianerottolo con la spazzatura in mano e il pigiama sbagliato. Oggi tu lo saluti con un entusiasmo da inaugurazione, e lui si chiede cosa sai che lui non sa.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 4,
+        "fortuna": 5
+      },
+      "rank": 1,
+      "score": 9.5
+    },
+    "vergine": {
+      "sign": "vergine",
+      "day": "Venerdì 25 dicembre",
+      "text": "«Non ho mai avuto una giornata così perfetta in tutta la mia vita!» Va be', forse esageri, ma di poco. Il cassetto delle cianfrusaglie resta chiuso e tu per una volta non lo senti nemmeno in colpa: il resto brilla.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 3,
+        "fortuna": 5
+      },
+      "rank": 2,
+      "score": 9
+    },
+    "cancro": {
+      "sign": "cancro",
+      "day": "Venerdì 25 dicembre",
+      "text": "La lavatrice finisce il suo giro e suona la melodia della vittoria, come a dire: «Io ho fatto la mia parte, e tu?». Oggi puoi risponderle a testa alta, perché la giornata ti sorride davvero.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 3,
+        "fortuna": 4
+      },
+      "rank": 3,
+      "score": 8.5
+    },
+    "scorpione": {
+      "sign": "scorpione",
+      "day": "Venerdì 25 dicembre",
+      "text": "«Il forno è caldo?» «No, sei tu che stasera sprizzi scintille.» Giornata molto buona, il tuo magnetismo gira a temperatura ideale e persino i progetti rimasti in sospeso sembrano lievitare da soli, con poca fatica.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 4,
+        "fortuna": 3
+      },
+      "rank": 4,
+      "score": 8
+    },
+    "acquario": {
+      "sign": "acquario",
+      "day": "Venerdì 25 dicembre",
+      "text": "Ammettilo: hai una coperta preferita e la difendi come un cane difende l'osso, anche se è un po' infeltrita e ha perso metà del colore. Oggi però ti porta bene: l'ottimismo gira. La Luna in Cancro ti fa notare le piccole faccende di casa.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 5,
+        "fortuna": 3
+      },
+      "rank": 5,
+      "score": 8
+    },
+    "toro": {
+      "sign": "toro",
+      "day": "Venerdì 25 dicembre",
+      "text": "Cerchi il secondo calzino nel cassetto e ne trovi tre, nessuno uguale. Li guardi, sospiri e li indossi comunque, uno blu e uno a pois. La giornata è così: un po' scombinata, ma comoda e piacevole.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 5,
+        "fortuna": 3
+      },
+      "rank": 6,
+      "score": 7.5
+    },
+    "capricorno": {
+      "sign": "capricorno",
+      "day": "Venerdì 25 dicembre",
+      "text": "In casa c'è sempre un oggetto che sparisce e ricompare dove non dovrebbe: stavolta è il telecomando, nel cassetto della posta. Tu indaghi con serietà. Intanto la giornata scorre come un treno puntuale: senza scossoni, con bel paesaggio.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": 7,
+      "score": 7
+    },
+    "leone": {
+      "sign": "leone",
+      "day": "Venerdì 25 dicembre",
+      "text": "Oggi hai tre certezze: un ascensore che arriva subito, una scala che non vuoi fare, e il fatto che nello specchio dell'ascensore ti trovi benissimo. La giornata è serena, e tu pure, con una leggera aria da star.",
+      "ratings": {
+        "amore": 2,
+        "lavoro": 4,
+        "fortuna": 4
+      },
+      "rank": 8,
+      "score": 7
+    },
+    "gemelli": {
+      "sign": "gemelli",
+      "day": "Venerdì 25 dicembre",
+      "text": "Quante volte hai letto \"q.b.\" in una ricetta sperando che qualcuno ti spiegasse quanto è, esattamente? Oggi la giornata ha lo stesso metodo: ingredienti sparsi, tempi elastici e nessuna fretta di sfornare niente. Pazienza, il risultato sarà comunque commestibile.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 2,
+        "fortuna": 4
+      },
+      "rank": 9,
+      "score": 6.5
+    },
+    "ariete": {
+      "sign": "ariete",
+      "day": "Venerdì 25 dicembre",
+      "text": "La sveglia suona e tu giuri che sia sbagliata di almeno un'ora: succede a tutti, e ogni volta ci caschiamo come se fosse la prima. Oggi il ritmo è lento, ma una Luna in Cancro ti suggerisce di restare nel tuo angolo accogliente.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": 10,
+      "score": 6
+    },
+    "sagittario": {
+      "sign": "sagittario",
+      "day": "Venerdì 25 dicembre",
+      "text": "Sono le undici di sera e scorri le foto del telefono per cercarne una sola, ritrovandoti a guardare trecento screenshot di cose che non rileggerai mai. Oggi la giornata è un po' così: confusa, ma con un certo fascino da archivio disordinato.",
+      "ratings": {
+        "amore": 2,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": 11,
+      "score": 5.5
+    },
+    "bilancia": {
+      "sign": "bilancia",
+      "day": "Venerdì 25 dicembre",
+      "text": "Regola di vita appena inventata: chi parte per una passeggiata con l'idea di schiarirsi le idee torna con le scarpe sporche e le stesse idee. La Luna calante in Cancro ti guarda storto, ma con tenerezza. Dai, ridiamoci su.",
+      "ratings": {
+        "amore": 2,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": 12,
+      "score": 5
+    }
+  },
+  "articles": [
+    {
+      "title": "Il regalo di Natale perfetto per ogni segno zodiacale",
+      "summary": "Idee regalo originali e personalizzate per sorprendere ogni segno, senza spendere una fortuna. Il Natale si avvicina e, come ogni anno, trovare il…",
+      "link": "https://onlyoroscopo.com/il-regalo-di-natale-per-ogni-segno-zodiacale/"
+    },
+    {
+      "title": "Un dolce autunnale per ogni segno zodiacale",
+      "summary": "Dalla torta di mele al castagnaccio, passando per crumble e cheesecake speziate: lasciati guidare dalle stelle e scopri qual è il dolce autunnale…",
+      "link": "https://onlyoroscopo.com/un-dolce-autunnale-per-ogni-segno-zodiacale/"
+    },
+    {
+      "title": "Come ogni Segno Zodiacale si prepara al Natale",
+      "summary": "Il Natale è un momento magico dell’anno, capace di risvegliare emozioni, tradizioni e spirito di condivisione. Ma non tutti lo vivono allo stesso…",
+      "link": "https://onlyoroscopo.com/come-ogni-segno-zodiacale-vive-il-natale/"
+    },
+    {
+      "title": "Le paure di ogni Segno Zodiacale",
+      "summary": "Ogni segno zodiacale ha delle caratteristiche uniche che influiscono sul modo in cui affronta il mondo e le sue paure. Le fobie, in particolare, sono…",
+      "link": "https://onlyoroscopo.com/le-paure-di-ogni-segno-zodiacale/"
+    }
+  ],
+  "fetchedAt": "2026-12-25T10:41:57.938Z"
+}

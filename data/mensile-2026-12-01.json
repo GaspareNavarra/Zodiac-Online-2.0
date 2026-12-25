@@ -1,0 +1,175 @@
+{
+  "period": "mensile",
+  "when": "ora",
+  "day": "Dicembre",
+  "date": "2026-12-01",
+  "signs": {
+    "ariete": {
+      "sign": "ariete",
+      "day": "Dicembre",
+      "text": "Le chiavi di casa, quando le cerchi per la quarta volta in dieci minuti, sembrano dire: «Siamo sempre state nella tasca del cappotto, ma tu ovviamente guardavi ovunque tranne lì». Dicembre per te parte con questo ritmo: un po' lento, un po' buffo. Saturno ti ricorda che farti notare ti riesce bene, però il mese ti chiede di arrivarci a passo da camminata, non da sprint.",
+      "ratings": {
+        "amore": 2,
+        "lavoro": 3,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "toro": {
+      "sign": "toro",
+      "day": "Dicembre",
+      "text": "Cerchi parcheggio, pazienza e una buona scusa: per dicembre ti servono tutti e tre, ma l'ultimo lo trovi sempre per primo. Il mese ha il suo modo di farti girare tre volte attorno all'isolato prima di darti il posto giusto, e tu ci scherzi su con quella faccia da «io lo sapevo». Con la Luna nuova in Sagittario il 9 hai voglia di confidenze e di andare a fondo nelle cose, e Marte in Vergine aiuta il gioco e la creatività.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 3,
+        "fortuna": 2
+      },
+      "rank": null,
+      "score": null
+    },
+    "gemelli": {
+      "sign": "gemelli",
+      "day": "Dicembre",
+      "text": "Questo dicembre hai la playlist più bella del mondo, e la ascolti per intero solo fino alla terza canzone, poi la salti, la cambi, la riparti. Il mese ha un po' lo stesso ritmo: qualche pezzo ti riesce, qualche altro lo interrompi tu. Giove in Leone ti fa l'occhiolino da lontano e ti aiuta con chiacchiere e piccoli spostamenti, ma la Luna piena in Cancro del 24 ti chiede di fermarti sui tuoi piccoli piaceri. Ridi pure di te: ti sta benissimo.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 2,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "cancro": {
+      "sign": "cancro",
+      "day": "Dicembre",
+      "text": "Regola di vita di questo dicembre, inventata ora: l'armadio ha sempre ragione, tranne quando dice che non hai niente da metterti. Davanti alle ante spalancate sembri un esploratore di rovine. Il mese però è davvero molto buono, con una tendenza al bello che non ti molla. Qualche cosa da sistemare ci sarà, ma niente che un po' di buon umore non risolva.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "leone": {
+      "sign": "leone",
+      "day": "Dicembre",
+      "text": "\"Hai la lista?\" \"Certo.\" \"E dov'è?\" \"A casa, sul tavolo.\" Questo sei tu al supermercato, e il carrello a fine corsa lo conferma: dentro c'è di tutto tranne ciò che serviva. Dicembre però ti porta un mese molto buono, e anche gli acquisti improvvisi ti sembreranno ispirati. Il 6 Mercurio entra in Sagittario e il 9 arriva la Luna nuova nello stesso segno: gioco, creatività e voglia di divertirti.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 4,
+        "fortuna": 5
+      },
+      "rank": null,
+      "score": null
+    },
+    "vergine": {
+      "sign": "vergine",
+      "day": "Dicembre",
+      "text": "Alle sette di sera, quando passi davanti alla pianta di casa e lei ti guarda con quelle foglie un po' offese, capisci che dicembre ti chiede una cosa semplice: darle retta. Il mese è tranquillo e piacevole, di quelli in cui le cose vanno al loro posto quasi da sole. Venere entra in Scorpione il 4 dicembre e ti regala parole più facili, conversazioni scorrevoli e spostamenti che sembrano pure sensati.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "bilancia": {
+      "sign": "bilancia",
+      "day": "Dicembre",
+      "text": "A casa tua il telecomando ha una vita segreta. Lo lasci sul divano, lo ritrovi in cucina, poi dentro un cassetto. Tu giuri di non c'entrare niente. A dicembre il mistero resta, ma tu stai bene lo stesso: con Marte in Vergine ti ritagli tempo tutto per te, tra fantasie e progetti. Se il telecomando sparisce, vorrà dire che anche lui voleva una pausa.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 4,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "scorpione": {
+      "sign": "scorpione",
+      "day": "Dicembre",
+      "text": "Ammettilo: a dicembre la sveglia la spegni con la dignità di chi negozia un trattato di pace, «cinque minuti» e poi altri cinque, e altri ancora. Eppure questo mese ti alzi con un'energia sospetta. Dal 6, con Mercurio che entra in Sagittario, i tuoi gusti e i piccoli piaceri tornano a chiamarti per nome. Un mese splendido: approfittane, prima che la sveglia si accorga di tutto.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 5,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "sagittario": {
+      "sign": "sagittario",
+      "day": "Dicembre",
+      "text": "I calzini spaiati esistono per tutti: li metti nel cassetto in coppia e la mattina dopo uno ha già cambiato idea. Dicembre per te funziona un po' così, e va benissimo: un mese allegro, sghembo, pieno di combinazioni che non t'aspettavi e che stanno proprio bene insieme. Dal 4, con Venere in Scorpione, hai fantasia a volontà e un bel po' di tempo tutto per te. Usalo con gusto.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 5,
+        "fortuna": 5
+      },
+      "rank": null,
+      "score": null
+    },
+    "capricorno": {
+      "sign": "capricorno",
+      "day": "Dicembre",
+      "text": "Il sugo borbotta sul fornello, tu assaggi, aggiungi un pizzico di sale e ti accorgi che stavi seguendo la ricetta della nonna alla lettera, tranne gli ingredienti. Dicembre ha questo passo: un po' lento, un po' improvvisato, ma con un profumo che promette bene. Non ti serve correre, basta che tu mescoli ogni tanto e lasci cuocere il tempo.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "acquario": {
+      "sign": "acquario",
+      "day": "Dicembre",
+      "text": "Ma la lavatrice, quando finisce il programma e ti chiama con quel trillo trionfale, lo fa per avvisarti o per giudicarti? Dicembre ha un po' il suo ritmo: giri, centrifughi, ti ritrovi pulito e leggermente stropicciato. Giove in Leone, di fronte a te, porta attenzione a amicizie strette e collaborazioni, e la Luna piena in Cancro del 24 dicembre mette il naso nelle piccole faccende. Un mese piacevole, anche se qualche calzino sparirà comunque.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 5,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "pesci": {
+      "sign": "pesci",
+      "day": "Dicembre",
+      "text": "Lo specchio dell'ascensore, mentre sali, dice chiaramente: «Dicembre? Ce la facciamo». Poi arriva il piano e scopri che avevi premuto quello sbagliato. Pazienza: il mese è tranquillo e piacevole. Saturno in Ariete, in moto retrogrado, ti invita a rivedere i tuoi gusti e i piccoli piaceri, mentre il Sole entra in Capricorno il 22 dicembre e fa bene a amici, gruppi e progetti condivisi. Si sale con buon umore.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    }
+  },
+  "articles": [
+    {
+      "title": "Il regalo di Natale perfetto per ogni segno zodiacale",
+      "summary": "Idee regalo originali e personalizzate per sorprendere ogni segno, senza spendere una fortuna. Il Natale si avvicina e, come ogni anno, trovare il…",
+      "link": "https://onlyoroscopo.com/il-regalo-di-natale-per-ogni-segno-zodiacale/"
+    },
+    {
+      "title": "Un dolce autunnale per ogni segno zodiacale",
+      "summary": "Dalla torta di mele al castagnaccio, passando per crumble e cheesecake speziate: lasciati guidare dalle stelle e scopri qual è il dolce autunnale…",
+      "link": "https://onlyoroscopo.com/un-dolce-autunnale-per-ogni-segno-zodiacale/"
+    },
+    {
+      "title": "Come ogni Segno Zodiacale si prepara al Natale",
+      "summary": "Il Natale è un momento magico dell’anno, capace di risvegliare emozioni, tradizioni e spirito di condivisione. Ma non tutti lo vivono allo stesso…",
+      "link": "https://onlyoroscopo.com/come-ogni-segno-zodiacale-vive-il-natale/"
+    },
+    {
+      "title": "Le paure di ogni Segno Zodiacale",
+      "summary": "Ogni segno zodiacale ha delle caratteristiche uniche che influiscono sul modo in cui affronta il mondo e le sue paure. Le fobie, in particolare, sono…",
+      "link": "https://onlyoroscopo.com/le-paure-di-ogni-segno-zodiacale/"
+    }
+  ],
+  "fetchedAt": "2026-12-25T10:41:58.062Z"
+}

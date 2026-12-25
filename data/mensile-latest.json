@@ -1,188 +1,175 @@
 {
   "period": "mensile",
-  "day": "Novembre",
-  "fetchedAt": "2026-11-10T22:56:49.674Z",
-  "sourceUpdated": "2026-10-29T22:53:52",
+  "when": "ora",
+  "day": "Dicembre",
+  "date": "2026-12-01",
   "signs": {
-    "pesci": {
-      "sign": "pesci",
-      "range": "20 febbraio - 20 marzo",
-      "day": "Novembre",
+    "ariete": {
+      "sign": "ariete",
+      "day": "Dicembre",
+      "text": "Le chiavi di casa, quando le cerchi per la quarta volta in dieci minuti, sembrano dire: «Siamo sempre state nella tasca del cappotto, ma tu ovviamente guardavi ovunque tranne lì». Dicembre per te parte con questo ritmo: un po' lento, un po' buffo. Saturno ti ricorda che farti notare ti riesce bene, però il mese ti chiede di arrivarci a passo da camminata, non da sprint.",
       "ratings": {
-        "fortuna": 5,
-        "amore": 5,
-        "soldi": 5
+        "amore": 2,
+        "lavoro": 3,
+        "fortuna": 4
       },
-      "text": "Novembre vi avvolgerà in un abbraccio di protezione cosmica straordinario. Il meraviglioso trigono d’Acqua formato dai pianeti in Scorpione si sintonizzerà perfettamente con la vostra natura sognante ma intuitiva, regalandovi un mese di eccezionale grazia e fluidità. Sul lavoro risolverete vecchi nodi burocratici, legali o amministrativi con una facilità disarmante, guidati da un sesto senso infallibile che vi condurrà dritti verso soluzioni brillanti protette da una fortuna benevola. Vivrete una fase di bellezza incantevole, fatta di viaggi romantici, sintonia spirituale e una passione capace di essere allo stesso tempo tenera e travolgente, mentre chi cerca l’anima gemella potrà contare su incontri autenticamente predestinati.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-pesci/",
-      "updated": "2026-10-29T22:53:52"
-    },
-    "acquario": {
-      "sign": "acquario",
-      "range": "21 gennaio - 19 febbraio",
-      "day": "Novembre",
-      "ratings": {
-        "fortuna": 3,
-        "amore": 3,
-        "soldi": 3
-      },
-      "text": "Il mese vi richiederà un supplemento di rigore istituzionale e una gestione oculata delle scadenze. La pressione dei pianeti dallo Scorpione metterà alla prova la vostra insofferenza verso le regole formali, imponendovi una condotta professionale impeccabile e priva di sbavature. Sul lavoro dovrete evitare colpi di testa, polemiche con i superiori o decisioni avventate sul budget, mantenendo la barra dritta e seguendo rigorosamente i protocolli in attesa di cieli più morbidi. Le tensioni professionali potrebbero rendervi temporaneamente scostanti in famiglia, ma farete bene a puntare sulla sintonia intellettuale e sull’ironia per disinnescare i malintesi, ricordando che un dialogo sincero vale più di mille silenzi orgogliosi.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-acquario/",
-      "updated": "2026-10-29T22:53:41"
-    },
-    "capricorno": {
-      "sign": "capricorno",
-      "range": "23 ottobre - 22 novembre",
-      "day": "Novembre",
-      "ratings": {
-        "fortuna": 5,
-        "amore": 5,
-        "soldi": 5
-      },
-      "text": "Novembre vi spalancherà le porte del successo strutturato e della realizzazione a lungo termine. Il favorevole sestile dei pianeti dallo Scorpione agirà come un moltiplicatore di potenza per le vostre ambizioni, cementando alleanze d’affari destinate a durare nel tempo. Sarete autorevoli, ascoltati dai piani alti e infallibili nella gestione dei patrimoni complessi, facendo decollare i vostri progetti con una solidità d’acciaio che vi regalerà grandi soddisfazioni economiche. La concretezza dei vostri propositi e la dedizione costante costituiranno il rifugio più sicuro per il partner, regalandovi una pace interiore impagabile.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-capricorno/",
-      "updated": "2026-10-29T22:53:18"
-    },
-    "sagittario": {
-      "sign": "sagittario",
-      "range": "23 novembre - 21 dicembre",
-      "day": "Novembre",
-      "ratings": {
-        "fortuna": 4,
-        "amore": 4,
-        "soldi": 3
-      },
-      "text": "Novembre vi invita a una saggia e salutare fase di retroguardia e preparazione. Con i pianeti appostati nella vostra dodicesima casa astrologica, il cielo vi consiglia di agire dietro le quinte, raccogliendo informazioni preziose e studiando i vostri piani d’attacco senza svelare le carte alla concorrenza. Sul lavoro dovrete evitare i proclami altisonanti, dedicando il mese a rifinire i dettagli di progetti che vedranno la luce solo nelle prossime settimane, quando il Sole entrerà nel vostro segno per restituirvi piena visibilità. L’esigenza di riservatezza si rifletterà anche nei sentimenti, spingendovi a privilegiare l’intimità domestica, i dialoghi sussurrati e la complicità silenziosa, allontanandovi temporaneamente dal caos sociale.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-sagittario/",
-      "updated": "2026-10-29T22:53:07"
-    },
-    "scorpione": {
-      "sign": "scorpione",
-      "range": "23 ottobre - 22 novembre",
-      "day": "Novembre",
-      "ratings": {
-        "fortuna": 5,
-        "amore": 5,
-        "soldi": 5
-      },
-      "text": "È il vostro mese d’oro, il momento in cui l’universo intero sembra inchinarsi alla vostra volontà. Con il Sole, Mercurio e la vostra Venere congiunti nel vostro segno, il vostro carisma magnetico, la vostra autorità e la vostra lucidità strategica toccheranno vette ineguagliabili. Dominerete la scena professionale con polso fermo e visione lungimirante, sfruttando un acume psicologico ed economico che nessuno potrà competere, rendendo questo il momento perfetto per accentrare i poteri e firmare accordi storici. La passione sarà totalizzante, viscerale e trasformativa, esercitando un richiamo irresistibile che vi permetterà di vivere emozioni intense e di rigenerare profondamente il legame di coppia.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-scorpione/",
-      "updated": "2026-10-29T22:52:53"
-    },
-    "bilancia": {
-      "sign": "bilancia",
-      "range": "23 settembre - 22 ottobre",
-      "day": "Novembre",
-      "ratings": {
-        "fortuna": 4,
-        "amore": 4,
-        "soldi": 5
-      },
-      "text": "Chiusa la fase della popolarità puramente estetica, novembre vi spinge a raccogliere i frutti materiali del vostro impegno. Con Venere passata nel settore delle risorse economiche, l’imperativo categorico sarà quello di trasformare il valore personale in guadagni concreti, rendendovi implacabili nel pretendere compensi equi e nel ridefinire i vostri confini professionali senza accettare sconti sul vostro tempo o sulle vostre competenze. Nei sentimenti cercherete stabilità, certezze a lungo termine e una complicità matura capace di guardare lontano. Le storie nate da poco affronteranno un banco di prova importante, superato il quale potranno evolvere verso una progettualità condivisa e solida.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-bilancia/",
-      "updated": "2026-10-29T22:52:41"
-    },
-    "vergine": {
-      "sign": "vergine",
-      "range": "24 AGOSTO - 22 SETTEMBRE",
-      "day": "Novembre",
-      "ratings": {
-        "fortuna": 5,
-        "amore": 5,
-        "soldi": 5
-      },
-      "text": "Novembre vi consacra maestri indiscussi della pianificazione e del rendimento d’élite. Grazie al magnifico sestile formato dai pianeti in Scorpione, la vostra mente lavorerà con la nitidezza e la precisione di uno strumento chirurgico che non lascia spazio ad alcuna sbavatura. Supererete esami, concorsi, verifiche fiscali e stesura di contratti con una facilità sbalorditiva, facendo sì che ogni tassello vada al suo posto e blindando i vostri guadagni in modo duraturo. La coerenza, la lealtà e la concretezza dei fatti varranno molto più di mille dichiarazioni poetiche, cementando il rapporto di coppia su basi incrollabili e offrendo a chi è solo l’opportunità di fare incontri basati su affinità intellettuali profonde.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-vergine/",
-      "updated": "2026-10-29T22:52:24"
-    },
-    "leone": {
-      "sign": "leone",
-      "range": "23 LUGLIO - 23 AGOSTO",
-      "day": "Novembre",
-      "ratings": {
-        "fortuna": 3,
-        "amore": 3,
-        "soldi": 3
-      },
-      "text": "Novembre vi chiede un supplemento di maturità e un passo indietro strategico. La quadratura pesante proveniente dallo Scorpione vi invita a uscire temporaneamente dalla scena pubblica per concentrarvi sulla tutela della vostra serenità domestica e sulla gestione oculata delle risorse materiali. Sul lavoro dovrete evitare investimenti azzardati o spese superflue volte unicamente a mantenere le apparenze, puntando invece sul silenzio e sulla prudenza per evitare attriti spiacevoli con figure di potere. L’orgoglio rischia di diventare il vostro peggior nemico in amore, motivo per cui sarà fondamentale praticare l’ascolto attivo e accogliere le richieste emotive del partner senza percepirle come limitazioni alla vostra libertà personale.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-leone/",
-      "updated": "2026-10-29T22:52:12"
-    },
-    "cancro": {
-      "sign": "cancro",
-      "range": "22 GIUGNO - 22 LUGLIO",
-      "day": "Novembre",
-      "ratings": {
-        "fortuna": 5,
-        "amore": 5,
-        "soldi": 5
-      },
-      "text": "State per vivere uno dei mesi più gratificanti e protetti dell’intero anno astrologico. Il favorevolissimo trigono dei pianeti dallo Scorpione si fonde con la vostra proverbiale sensibilità, regalandovi un sesto senso fenomenale e una capacità di decodificare le situazioni che rasenta la chiaroveggenza. Intuizioni geniali vi permetteranno di anticipare le mosse del mercato o di cogliere al volo un’occasione d’oro negli affari immobiliari o commerciali, facendo crescere la vostra autorevolezza a vista d’occhio. La vita affettiva splende di luce propria, tra momenti di intimità profonda, romanticismo d’altri tempi e una passione viscerale che rigenera lo spirito e rafforza i legami importanti, spazzando via ogni nube del passato.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-cancro/",
-      "updated": "2026-10-29T22:51:58"
-    },
-    "gemelli": {
-      "sign": "gemelli",
-      "range": "21 Maggio - 21 GIUGNO",
-      "day": "Novembre",
-      "ratings": {
-        "fortuna": 4,
-        "amore": 3,
-        "soldi": 4
-      },
-      "text": "Novembre vi invita a un salutare bagno di realtà che vi allontana dalle distrazioni per concentrarvi sulle cose essenziali. Accantonata la leggerezza spensierata dei mesi passati, l’energia autunnale vi chiede di rimboccarvi le maniche e di dedicare tempo prezioso all’organizzazione della routine, alla salute e al perfezionamento professionale. Sarete chiamati a riordinare la contabilità, sbrigare pratiche arretrate e ottimizzare i flussi di lavoro, dove la precisione rappresenterà la vostra arma vincente per sbaragliare la concorrenza e guadagnarvi la stima incondizionata dei superiori. Nei sentimenti la regola d’oro sarà quella di privilegiare la presenza concreta rispetto ai proclami altisonanti, poiché la complicità di coppia si nutre della cura reciproca nelle piccole cose di tutti i giorni.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-gemelli/",
-      "updated": "2026-10-29T22:51:45"
+      "rank": null,
+      "score": null
     },
     "toro": {
       "sign": "toro",
-      "range": "21 aprile - 20 maggio",
-      "day": "Novembre",
+      "day": "Dicembre",
+      "text": "Cerchi parcheggio, pazienza e una buona scusa: per dicembre ti servono tutti e tre, ma l'ultimo lo trovi sempre per primo. Il mese ha il suo modo di farti girare tre volte attorno all'isolato prima di darti il posto giusto, e tu ci scherzi su con quella faccia da «io lo sapevo». Con la Luna nuova in Sagittario il 9 hai voglia di confidenze e di andare a fondo nelle cose, e Marte in Vergine aiuta il gioco e la creatività.",
       "ratings": {
-        "fortuna": 3,
         "amore": 3,
-        "soldi": 5
+        "lavoro": 3,
+        "fortuna": 2
       },
-      "text": "Il mese vi pone di fronte a uno specchio esigente che metterà alla prova la vostra proverbiale stabilità. Con il blocco planetario in opposizione dallo Scorpione, soci in affari, collaboratori o il partner di sempre potrebbero testare la vostra resistenza, spingendovi a non irrigidirvi su posizioni di principio ma a esercitare una diplomazia strategica. La gestione del budget rimane il vostro punto di forza inattaccabile, ma le trattative contrattuali richiederanno la supervisione di un occhio critico e la lettura meticolosa di ogni singola clausola. Le tensioni esterne rischiano di ripercuotersi sulla vita di coppia e, per arginare i conflitti, dovrete puntare sulla concretezza dei gesti quotidiani anziché sulle discussioni verbali, certi che chi vi ama saprà dimostrarvelo con i fatti.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-toro/",
-      "updated": "2026-10-29T22:51:34"
+      "rank": null,
+      "score": null
     },
-    "ariete": {
-      "sign": "ariete",
-      "range": "21 MARZO - 19 APRILE",
-      "day": "Novembre",
+    "gemelli": {
+      "sign": "gemelli",
+      "day": "Dicembre",
+      "text": "Questo dicembre hai la playlist più bella del mondo, e la ascolti per intero solo fino alla terza canzone, poi la salti, la cambi, la riparti. Il mese ha un po' lo stesso ritmo: qualche pezzo ti riesce, qualche altro lo interrompi tu. Giove in Leone ti fa l'occhiolino da lontano e ti aiuta con chiacchiere e piccoli spostamenti, ma la Luna piena in Cancro del 24 ti chiede di fermarti sui tuoi piccoli piaceri. Ridi pure di te: ti sta benissimo.",
       "ratings": {
-        "fortuna": 5,
-        "amore": 5,
-        "soldi": 4
+        "amore": 3,
+        "lavoro": 2,
+        "fortuna": 3
       },
-      "text": "Novembre vi vede protagonisti assoluti di una profonda revisione finanziaria che non ammette distrazioni. Con una forte concentrazione planetaria nel vostro settore dei beni condivisi, dei prestiti e delle tasse, sarete chiamati a rinegoziare accordi o a pretendere ciò che vi spetta con una lucidità che spiazzerà chiunque provi a mettervi i bastoni tra le ruote. Sul fronte professionale è il momento ideale per chiudere pendenze burocratiche e far valere i vostri meriti economici, evitando però i colpi di testa dettati dall’impazienza poiché ogni mossa andrà calcolata al millimetro. I sentimenti perdono ogni sfumatura di grigio e la passione si accende di tinte roventi, esigendo lealtà assoluta, trasparenza e una condivisione totale. Se un rapporto è basato sul compromesso la crisi sarà inevitabile, mentre se è autentico rinascerà più forte che mai.",
-      "word": null,
-      "affinity": null,
-      "link": "https://onlyoroscopo.com/oroscopo-mensile-ariete/",
-      "updated": "2026-10-29T22:51:21"
+      "rank": null,
+      "score": null
+    },
+    "cancro": {
+      "sign": "cancro",
+      "day": "Dicembre",
+      "text": "Regola di vita di questo dicembre, inventata ora: l'armadio ha sempre ragione, tranne quando dice che non hai niente da metterti. Davanti alle ante spalancate sembri un esploratore di rovine. Il mese però è davvero molto buono, con una tendenza al bello che non ti molla. Qualche cosa da sistemare ci sarà, ma niente che un po' di buon umore non risolva.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "leone": {
+      "sign": "leone",
+      "day": "Dicembre",
+      "text": "\"Hai la lista?\" \"Certo.\" \"E dov'è?\" \"A casa, sul tavolo.\" Questo sei tu al supermercato, e il carrello a fine corsa lo conferma: dentro c'è di tutto tranne ciò che serviva. Dicembre però ti porta un mese molto buono, e anche gli acquisti improvvisi ti sembreranno ispirati. Il 6 Mercurio entra in Sagittario e il 9 arriva la Luna nuova nello stesso segno: gioco, creatività e voglia di divertirti.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 4,
+        "fortuna": 5
+      },
+      "rank": null,
+      "score": null
+    },
+    "vergine": {
+      "sign": "vergine",
+      "day": "Dicembre",
+      "text": "Alle sette di sera, quando passi davanti alla pianta di casa e lei ti guarda con quelle foglie un po' offese, capisci che dicembre ti chiede una cosa semplice: darle retta. Il mese è tranquillo e piacevole, di quelli in cui le cose vanno al loro posto quasi da sole. Venere entra in Scorpione il 4 dicembre e ti regala parole più facili, conversazioni scorrevoli e spostamenti che sembrano pure sensati.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "bilancia": {
+      "sign": "bilancia",
+      "day": "Dicembre",
+      "text": "A casa tua il telecomando ha una vita segreta. Lo lasci sul divano, lo ritrovi in cucina, poi dentro un cassetto. Tu giuri di non c'entrare niente. A dicembre il mistero resta, ma tu stai bene lo stesso: con Marte in Vergine ti ritagli tempo tutto per te, tra fantasie e progetti. Se il telecomando sparisce, vorrà dire che anche lui voleva una pausa.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 4,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "scorpione": {
+      "sign": "scorpione",
+      "day": "Dicembre",
+      "text": "Ammettilo: a dicembre la sveglia la spegni con la dignità di chi negozia un trattato di pace, «cinque minuti» e poi altri cinque, e altri ancora. Eppure questo mese ti alzi con un'energia sospetta. Dal 6, con Mercurio che entra in Sagittario, i tuoi gusti e i piccoli piaceri tornano a chiamarti per nome. Un mese splendido: approfittane, prima che la sveglia si accorga di tutto.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 5,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "sagittario": {
+      "sign": "sagittario",
+      "day": "Dicembre",
+      "text": "I calzini spaiati esistono per tutti: li metti nel cassetto in coppia e la mattina dopo uno ha già cambiato idea. Dicembre per te funziona un po' così, e va benissimo: un mese allegro, sghembo, pieno di combinazioni che non t'aspettavi e che stanno proprio bene insieme. Dal 4, con Venere in Scorpione, hai fantasia a volontà e un bel po' di tempo tutto per te. Usalo con gusto.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 5,
+        "fortuna": 5
+      },
+      "rank": null,
+      "score": null
+    },
+    "capricorno": {
+      "sign": "capricorno",
+      "day": "Dicembre",
+      "text": "Il sugo borbotta sul fornello, tu assaggi, aggiungi un pizzico di sale e ti accorgi che stavi seguendo la ricetta della nonna alla lettera, tranne gli ingredienti. Dicembre ha questo passo: un po' lento, un po' improvvisato, ma con un profumo che promette bene. Non ti serve correre, basta che tu mescoli ogni tanto e lasci cuocere il tempo.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "acquario": {
+      "sign": "acquario",
+      "day": "Dicembre",
+      "text": "Ma la lavatrice, quando finisce il programma e ti chiama con quel trillo trionfale, lo fa per avvisarti o per giudicarti? Dicembre ha un po' il suo ritmo: giri, centrifughi, ti ritrovi pulito e leggermente stropicciato. Giove in Leone, di fronte a te, porta attenzione a amicizie strette e collaborazioni, e la Luna piena in Cancro del 24 dicembre mette il naso nelle piccole faccende. Un mese piacevole, anche se qualche calzino sparirà comunque.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 5,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "pesci": {
+      "sign": "pesci",
+      "day": "Dicembre",
+      "text": "Lo specchio dell'ascensore, mentre sali, dice chiaramente: «Dicembre? Ce la facciamo». Poi arriva il piano e scopri che avevi premuto quello sbagliato. Pazienza: il mese è tranquillo e piacevole. Saturno in Ariete, in moto retrogrado, ti invita a rivedere i tuoi gusti e i piccoli piaceri, mentre il Sole entra in Capricorno il 22 dicembre e fa bene a amici, gruppi e progetti condivisi. Si sale con buon umore.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 3,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
     }
-  }
+  },
+  "articles": [
+    {
+      "title": "Il regalo di Natale perfetto per ogni segno zodiacale",
+      "summary": "Idee regalo originali e personalizzate per sorprendere ogni segno, senza spendere una fortuna. Il Natale si avvicina e, come ogni anno, trovare il…",
+      "link": "https://onlyoroscopo.com/il-regalo-di-natale-per-ogni-segno-zodiacale/"
+    },
+    {
+      "title": "Un dolce autunnale per ogni segno zodiacale",
+      "summary": "Dalla torta di mele al castagnaccio, passando per crumble e cheesecake speziate: lasciati guidare dalle stelle e scopri qual è il dolce autunnale…",
+      "link": "https://onlyoroscopo.com/un-dolce-autunnale-per-ogni-segno-zodiacale/"
+    },
+    {
+      "title": "Come ogni Segno Zodiacale si prepara al Natale",
+      "summary": "Il Natale è un momento magico dell’anno, capace di risvegliare emozioni, tradizioni e spirito di condivisione. Ma non tutti lo vivono allo stesso…",
+      "link": "https://onlyoroscopo.com/come-ogni-segno-zodiacale-vive-il-natale/"
+    },
+    {
+      "title": "Le paure di ogni Segno Zodiacale",
+      "summary": "Ogni segno zodiacale ha delle caratteristiche uniche che influiscono sul modo in cui affronta il mondo e le sue paure. Le fobie, in particolare, sono…",
+      "link": "https://onlyoroscopo.com/le-paure-di-ogni-segno-zodiacale/"
+    }
+  ],
+  "fetchedAt": "2026-12-25T10:41:58.062Z"
 }

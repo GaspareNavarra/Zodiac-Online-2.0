@@ -1,0 +1,175 @@
+{
+  "period": "settimanale",
+  "when": "ora",
+  "day": "21-27 dicembre",
+  "date": "2026-12-21",
+  "signs": {
+    "ariete": {
+      "sign": "ariete",
+      "day": "21-27 dicembre",
+      "text": "Quante password hai resettato negli ultimi mesi, e quante ne ricordi davvero? Questa settimana è tranquilla e piacevole, con la grazia di chi ha dimenticato tutto ma sorride lo stesso. Marte in Vergine ti spinge verso piccole faccende e abitudini: si sistema, si spunta, si respira.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 3,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "toro": {
+      "sign": "toro",
+      "day": "21-27 dicembre",
+      "text": "Il campanello suona e il tuo zerbino sembra sussurrare: «Era ora, il corriere ti cercava da un'ora». Questa settimana la casa è il tuo quartier generale, con un pacco in arrivo e tante piccole faccende da godere. Giove in Leone, in moto retrogrado, ti invita a rivedere gli angoli accoglienti.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 4,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "gemelli": {
+      "sign": "gemelli",
+      "day": "21-27 dicembre",
+      "text": "Un caricatore, tre penne che non scrivono e un panino di sabato scorso: ecco il contenuto del tuo zaino, e più o meno anche della tua settimana. Saturno in Ariete, in sestile con te, ti riguarda tra amici e progetti di gruppo. Si va a rilento, ma con affetto.",
+      "ratings": {
+        "amore": 2,
+        "lavoro": 2,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "cancro": {
+      "sign": "cancro",
+      "day": "21-27 dicembre",
+      "text": "Questa settimana sei la persona più brillante del condominio. Okay, forse del pianerottolo. Anzi, del tuo balcone, dove le piante ti guardano con un rispetto sospetto. Con la Luna piena in Cancro il 24 dicembre hai voglia di farti notare e di prendere l'iniziativa: lasciati andare, il palco è piccolo ma tuo.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 4,
+        "fortuna": 5
+      },
+      "rank": null,
+      "score": null
+    },
+    "leone": {
+      "sign": "leone",
+      "day": "21-27 dicembre",
+      "text": "Regola di vita inventata per l'occasione: una puntata in più della tua serie non è pigrizia, è ricerca sul campo. E questa settimana, con ritmi un po' lenti, ti viene facile crederci. Il Sole entra in Capricorno il 22 dicembre e ti porta a sistemare abitudini e piccole faccende.",
+      "ratings": {
+        "amore": 2,
+        "lavoro": 3,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "vergine": {
+      "sign": "vergine",
+      "day": "21-27 dicembre",
+      "text": "«Svolta a destra.» «Ma io volevo andare dritto.» Ecco, questa settimana hai un navigatore interno che discute con te e ogni tanto vince lui. Nessun dramma: il percorso ricalcolato ti porta in un posto più divertente. Dal 26 dicembre Mercurio entra in Capricorno e ti strizza l'occhio: gioco e creatività.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 4,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "bilancia": {
+      "sign": "bilancia",
+      "day": "21-27 dicembre",
+      "text": "Giovedì, verso le sette di sera, ti accorgi che la settimana è filata via liscia come un biglietto da visita nel taschino. Nessun dramma, nessuna maratona. Venere in Scorpione stuzzica i tuoi gusti e i piccoli piaceri, quindi la pizza del venerdì stavolta la scegli con la serietà di un notaio.",
+      "ratings": {
+        "amore": 3,
+        "lavoro": 3,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "scorpione": {
+      "sign": "scorpione",
+      "day": "21-27 dicembre",
+      "text": "In casa tua è sparito un oggetto e ne è ricomparso un altro: un vecchio diario, in fondo a un cassetto che giuravi di aver svuotato. Lo sfogli e arrossisci per certe frasi. Con Marte in Vergine, che ti guarda bene dal sestile, amici e progetti insieme prendono slancio.",
+      "ratings": {
+        "amore": 5,
+        "lavoro": 5,
+        "fortuna": 3
+      },
+      "rank": null,
+      "score": null
+    },
+    "sagittario": {
+      "sign": "sagittario",
+      "day": "21-27 dicembre",
+      "text": "Ammettilo: hai un angolo di casa dove le cose finiscono per riposare, e il tappeto sa più segreti di te. Questa settimana vai a ritmo ridotto, e va bene così. Giove in Leone, retrogrado dal 21 al 27 dicembre ma in ottimo rapporto con te, ti suggerisce di riscoprire ciò che già conosci.",
+      "ratings": {
+        "amore": 2,
+        "lavoro": 3,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "capricorno": {
+      "sign": "capricorno",
+      "day": "21-27 dicembre",
+      "text": "Una tazza preferita non si divide, e chiunque la usi senza permesso lo fa a proprio rischio. È una legge non scritta che vale in ogni casa. Con Saturno in Ariete in quadratura, gli angoli accoglienti ti chiedono un po' di attenzione: sistema un cuscino e il resto viene.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 4,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    },
+    "acquario": {
+      "sign": "acquario",
+      "day": "21-27 dicembre",
+      "text": "Sei in piedi in salotto, mani sui fianchi, e ti chiedi dove siano finiti gli occhiali. Poi li trovi: sulla testa, ovviamente. La Luna piena in Cancro del 24 dicembre accende abitudini e piccole faccende, e tu le vivi con il passo di un detective un po' distratto.",
+      "ratings": {
+        "amore": 2,
+        "lavoro": 4,
+        "fortuna": 2
+      },
+      "rank": null,
+      "score": null
+    },
+    "pesci": {
+      "sign": "pesci",
+      "day": "21-27 dicembre",
+      "text": "Quale sarebbe, esattamente, il tuo piano per spingere un carrello con la ruota storta senza finire contro gli scaffali dei detersivi? Questa settimana lo fai con stile: sbandi un po', ma arrivi alla cassa col sorriso. Dal 22 dicembre il Sole entra in Capricorno e ti porta amici e progetti da condividere.",
+      "ratings": {
+        "amore": 4,
+        "lavoro": 3,
+        "fortuna": 4
+      },
+      "rank": null,
+      "score": null
+    }
+  },
+  "articles": [
+    {
+      "title": "Il regalo di Natale perfetto per ogni segno zodiacale",
+      "summary": "Idee regalo originali e personalizzate per sorprendere ogni segno, senza spendere una fortuna. Il Natale si avvicina e, come ogni anno, trovare il…",
+      "link": "https://onlyoroscopo.com/il-regalo-di-natale-per-ogni-segno-zodiacale/"
+    },
+    {
+      "title": "Un dolce autunnale per ogni segno zodiacale",
+      "summary": "Dalla torta di mele al castagnaccio, passando per crumble e cheesecake speziate: lasciati guidare dalle stelle e scopri qual è il dolce autunnale…",
+      "link": "https://onlyoroscopo.com/un-dolce-autunnale-per-ogni-segno-zodiacale/"
+    },
+    {
+      "title": "Come ogni Segno Zodiacale si prepara al Natale",
+      "summary": "Il Natale è un momento magico dell’anno, capace di risvegliare emozioni, tradizioni e spirito di condivisione. Ma non tutti lo vivono allo stesso…",
+      "link": "https://onlyoroscopo.com/come-ogni-segno-zodiacale-vive-il-natale/"
+    },
+    {
+      "title": "Le paure di ogni Segno Zodiacale",
+      "summary": "Ogni segno zodiacale ha delle caratteristiche uniche che influiscono sul modo in cui affronta il mondo e le sue paure. Le fobie, in particolare, sono…",
+      "link": "https://onlyoroscopo.com/le-paure-di-ogni-segno-zodiacale/"
+    }
+  ],
+  "fetchedAt": "2026-12-25T10:41:58.064Z"
+}
