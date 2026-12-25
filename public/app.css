@@ -318,19 +318,12 @@ button { font: inherit; color: inherit; }
 .months .t { display: block; font-size: .78em; color: var(--muted); }
 .months b { font-size: .92em; font-weight: 600; line-height: 1.35; }
 
-/* contenuti a scomparsa: si aprono in altezza dove il browser lo permette, altrimenti di colpo */
-@supports (interpolate-size: allow-keywords) and selector(::details-content) {
-  details { interpolate-size: allow-keywords; }
-  details::details-content {
-    height: 0; overflow: clip; opacity: 0;
-    transition: height .42s var(--ease), opacity .3s ease, content-visibility .42s allow-discrete;
-  }
-  details[open]::details-content { height: auto; opacity: 1; }
-}
+/* contenuti a scomparsa: apertura e chiusura le anima slide() in app.js, perché Safari su iPhone non sa farlo in CSS */
+details.sliding { overflow: hidden; }
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-.when-open, details[open] > summary > .when-closed { display: none; }
-details[open] > summary > .when-open { display: inline; }
+.when-open, details[open]:not(.closing) > summary > .when-closed { display: none; }
+details[open]:not(.closing) > summary > .when-open { display: inline; }
 .more { margin-top: 14px; border-top: 1px solid var(--line); }
 .more > summary { padding: 12px 0 0; font-size: .84em; font-weight: 600; color: var(--accent); text-align: center; }
 .more[open] > summary { padding-bottom: 12px; }
@@ -339,7 +332,7 @@ details[open] > summary > .when-open { display: inline; }
 .fold h2 { margin: 0; font-size: .95em; font-weight: 600; }
 .fold small { font-size: .78em; color: var(--muted); }
 .fold svg { width: 20px; height: 20px; flex: none; color: var(--accent); transition: transform .3s var(--ease); }
-.fold[open] svg { transform: rotate(180deg); }
+.fold[open]:not(.closing) svg { transform: rotate(180deg); }
 .fold-body { padding: 0 18px 18px; }
 .fold-body p, .intro p { margin: 0 0 .9em; font-size: .95em; line-height: 1.6; color: color-mix(in srgb, var(--text) 82%, var(--muted)); }
 .fold-body > p:last-child, .intro p:last-child { margin-bottom: 0; }
@@ -481,5 +474,5 @@ main { touch-action: pan-y; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after, ::details-content { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

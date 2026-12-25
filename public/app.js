@@ -640,8 +640,39 @@ function renderMain(dir, still = false) {
   if (dir) { void main.offsetWidth; main.classList.add(dir < 0 ? 'enter-l' : 'enter'); }
 }
 
+// apre o chiude una tendina facendone scorrere l'altezza; un tocco a metà riparte da dov'è
+function slide(box) {
+  const from = box.offsetHeight;
+  const opening = !box.open || box.classList.contains('closing');
+  box.getAnimations().forEach(a => a.cancel());
+  box.open = opening;
+  const to = box.offsetHeight;
+  box.open = true; // mentre si chiude il contenuto deve restare visibile
+  box.classList.add('sliding');
+  box.classList.toggle('closing', !opening);
+  // più c'è da scorrere più dura, con partenza morbida: sui telefoni non sembra uno scatto
+  const timing = { duration: Math.min(560, 300 + Math.abs(to - from) * .3), easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' };
+  const body = box.querySelector(':scope > :not(summary)');
+  const now = getComputedStyle(body).opacity;
+  body.getAnimations().forEach(a => a.cancel());
+  const fade = body.animate({ opacity: [opening && now === '1' ? 0 : now, opening ? 1 : 0] }, timing);
+  const move = box.animate({ height: [`${from}px`, `${to}px`] }, timing);
+  move.onfinish = () => {
+    box.open = opening;
+    box.classList.remove('sliding', 'closing');
+    move.cancel();
+    fade.cancel();
+  };
+}
+
 function bindMain() {
   const main = $('#main');
+  main.addEventListener('click', e => {
+    const box = e.target.closest('summary')?.parentElement;
+    if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    slide(box);
+  });
   main.addEventListener('click', e => {
     const b = e.target.closest('[data-sign], [data-go]');
     if (!b) return;
